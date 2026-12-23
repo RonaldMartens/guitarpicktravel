@@ -25,7 +25,7 @@ Then go to <http://localhost:8000>. The microphone features need `localhost` or 
 
 ## Good to know
 
-- All sound is synthesised with the Web Audio API.
+- All sound is synthesised live with the Web Audio API: a plucked-string model runs through amp, cabinet and room simulations. There are four guitar tones (clean, crunch, lead and acoustic) and a jam band with bass, drums and rhythm guitar.
 - Outside claude.ai, progress is stored in the browser's local storage, so it stays on one device.
 - Fonts load from Google Fonts. Without a connection the page uses system fonts.
 
