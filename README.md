@@ -7,6 +7,7 @@ An interactive guitar course in the browser, with a Dutch interface. It covers p
 ## What's inside
 
 - **Reis**: eight levels with three exercises each. Playable tabs show every down- and upstroke, with tempo control, speed ladders, bursts and call-and-response.
+- **Stemmen**: a chromatic tuner styled as a 19-inch rack unit, with an LED meter, strobe bars, six tunings, reference tones and an adjustable A (430-450 Hz).
 - **Vandaag**: a 10, 20 or 40 minute practice plan with a timer.
 - **Modi**: all seven modes and four other scales on the fretboard, with a jam band to improvise over.
 - **Plectrum**: an animation of pick slanting, a string-change explorer and a timing meter.
@@ -30,4 +31,4 @@ Then go to <http://localhost:8000>. The microphone features need `localhost` or 
 
 ## Images
 
-The guitar images come from a small path tracer in `tools/render.c`. Run `tools/render.sh` to render them again.
+The guitar images come from a small path tracer in `tools/render.c`. Run `tools/render.sh` to render them again. `metal.jpg`, the brushed metal of the tuner, is a generated noise texture.

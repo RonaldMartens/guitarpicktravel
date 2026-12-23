@@ -2,7 +2,7 @@
 <html lang="nl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plectrumreis gitaarcursus</title>
-<meta name="claude:search" content="Interactieve Nederlandstalige gitaarcursus in acht levels voor techniek, snelheid, toonladders en modi. Je speelt mee met klinkende tabs met plectrumslagen, verkent de hals per modus, oefent de aanslaghand en doet gehoor-, noten- en timingspellen. Fotorealistische 3D-beelden van palissander, snaren en parelmoeren plectrums, met een gitaarhals als levelkaart; ook te vinden als guitar course, scale trainer of metronoom.">
+<meta name="claude:search" content="Interactieve Nederlandstalige gitaarcursus in acht levels voor techniek, snelheid, toonladders en modi. Je speelt mee met klinkende tabs met plectrumslagen, verkent de hals per modus, oefent de aanslaghand en doet gehoor-, noten- en timingspellen. Een chromatische gitaartuner in 19-inch rackstijl zit erbij. Fotorealistische 3D-beelden van palissander, snaren en parelmoeren plectrums, met een gitaarhals als levelkaart; ook te vinden als guitar course, scale trainer of metronoom.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=Unbounded:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f1f0,#121013);--card:light-dark(#fff,#1d1a1f);--ink:light-dark(#19141a,#f6f2ef);--soft:light-dark(#ebe7e5,#29252b);--line:light-dark(#dcd6d3,#39333c);--mut:light-dark(#655c63,#b5abb2);--red:#d6202a;--redtx:light-dark(#b81822,#ff8a84);--yel:#f5c02c;--blu:#5fc0dc;--blutx:light-dark(#0b6480,#7fd2ea);--dk:#19141a;--sh:0 1px 2px #0000001c,0 14px 34px -14px #00000040;--steel:linear-gradient(90deg,#4d4845,#b9b2aa 22%,#fff 45%,#d2cbc2 60%,#5a534e)}
@@ -42,9 +42,9 @@ nav{position:sticky;top:0;z-index:9;background:#141015eb;backdrop-filter:blur(18
 nav div{display:flex;gap:4px;max-width:1180px;margin:auto}
 nav a{flex:none;color:#e9e3e6;font-weight:600;text-decoration:none;padding:10px 14px;border-radius:12px}
 nav a[aria-current]{background:#fff;color:#19141a}
-@media(max-width:420px){nav a{padding:10px 8px;font-size:15px}}
+@media(max-width:420px){nav{padding-inline:8px}nav div{gap:0}nav a{padding:12px 6px;font-size:14px}}
 </style>
-<nav aria-label="Onderdelen"><div class="scroll" id="nav"><a href="#reis">Reis</a><a href="#vandaag">Vandaag</a><a href="#hals">Modi</a><a href="#plectrum">Plectrum</a><a href="#spelen">Spelen</a></div></nav>
+<nav aria-label="Onderdelen"><div class="scroll" id="nav"><a href="#reis">Reis</a><a href="#stemmen">Stemmen</a><a href="#vandaag">Vandaag</a><a href="#hals">Modi</a><a href="#plectrum">Plectrum</a><a href="#spelen">Spelen</a></div></nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="gF"><stop stop-color="#443d39"/><stop offset=".25" stop-color="#b8b0a7"/><stop offset=".45" stop-color="#fff"/><stop offset=".65" stop-color="#cbc3b9"/><stop offset="1" stop-color="#4a433e"/></linearGradient>
 <linearGradient id="gN"><stop stop-color="#cdbf9f"/><stop offset=".4" stop-color="#fffaf0"/><stop offset="1" stop-color="#a99a7c"/></linearGradient>
@@ -131,6 +131,47 @@ nav a[aria-current]{background:#fff;color:#19141a}
 <div class="card"><h3>Klaar voor de volgende fret?</h3><p id="lg"></p><div class="row"><button id="done"></button><button id="nextl">Volgend level</button></div>
 <p style="font-size:14px;color:var(--mut)">⊓ is een neerslag, V een opslag. Stop direct bij pijn of tinteling en schud je handen los. Snelheid groeit uit ontspanning, niet uit doorbijten.</p></div></div>
 </div></div>
+</section>
+
+<section id="v-stemmen" hidden>
+<style>
+.studio{color:#fff;background:radial-gradient(70% 60% at 50% 0,#5b1420,#0000),linear-gradient(#251016,#0c090d);min-height:calc(100vh - 63px)}
+.studio p{color:#ddd3d7}
+.rack{margin:26px 0 20px;padding:0 clamp(12px,2.4vw,26px);border-radius:10px;background:repeating-linear-gradient(#0000 0 21px,#000 21px 31px,#0000 31px 42px) left/clamp(12px,2.4vw,26px) 100% no-repeat,linear-gradient(90deg,#4b4549,#19161a 2.6%,#08070a 3% 97%,#19161a 97.4%,#4b4549);box-shadow:0 40px 60px -20px #000,0 0 0 1px #000,0 1px 0 #ffffff40 inset}
+.unit{position:relative;display:grid;align-items:center;gap:clamp(12px,2vw,26px);padding:16px clamp(20px,4vw,52px);background:linear-gradient(#ffffff2e,#0000 3px calc(100% - 4px),#000a),url(metal.jpg) center/100% 100%;border-block:1px solid #000;box-shadow:0 3px 6px #000 inset}
+.unit>i{position:absolute;width:clamp(11px,1.5vw,17px);aspect-ratio:1;border-radius:50%;background:linear-gradient(38deg,#0000 44%,#0d0b0d 45% 55%,#0000 56%),linear-gradient(-52deg,#0000 44%,#0d0b0d 45% 55%,#0000 56%),radial-gradient(circle at 35% 28%,#fff,#a39c9a 45%,#4a4446);box-shadow:0 1px 3px #000,0 0 0 2px #0006}
+.unit>i:nth-of-type(1){left:.7%;top:12px}.unit>i:nth-of-type(2){right:.7%;top:12px}.unit>i:nth-of-type(3){left:.7%;bottom:12px}.unit>i:nth-of-type(4){right:.7%;bottom:12px}
+.vent{height:44px;padding:0;background:repeating-linear-gradient(90deg,#050405 0 14px,#0000 14px 20px) center/88% 12px no-repeat,url(metal.jpg) center/100% 100%}
+.tun{grid-template-columns:auto minmax(0,1fr) auto}
+.side{display:grid;gap:10px;justify-items:center;text-align:center;font-size:14px;font-weight:600;color:#eee6e9}
+#pwr{width:74px;height:74px;padding:0;border-radius:50%;border:3px solid #0c0a0c;color:#fff;background:radial-gradient(circle at 40% 30%,#6a6266,#211d21 70%);box-shadow:0 0 0 3px #8a8285,0 5px 10px #000}
+#pwr svg{width:30px;display:block;margin:auto}#pwr[aria-pressed=true]{color:#8ff5ff;box-shadow:0 0 0 3px #7feaff,0 0 22px 3px #38cdea99,0 5px 10px #000}
+.glass{position:relative;border-radius:12px;padding:3px;background:#000;box-shadow:0 2px 10px #000 inset,0 0 0 3px #17141a,0 0 0 4px #ffffff30}
+#tcan{display:block;width:100%;height:clamp(230px,27vw,290px);border-radius:10px}
+.glass::after{content:"";position:absolute;inset:3px;border-radius:10px;pointer-events:none;background:linear-gradient(168deg,#ffffff24,#ffffff08 32%,#0000 33%)}
+.knob{position:relative;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 38% 28%,#807a7d,#1d1a1d 68%);box-shadow:0 7px 14px #000,0 0 0 2px #0a090a,0 1px 1px 2px #ffffff30}
+.knob b{position:absolute;inset:9px;border-radius:50%;background:conic-gradient(#8e888a,#e9e4e4,#837c7f,#d4cecf,#797275,#e6e0e0,#8e888a);transition:transform .1s}.knob b::after{content:"";position:absolute;left:calc(50% - 2px);top:3px;width:4px;height:20px;border-radius:3px;background:#d6202a}
+.knob input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}.knob:focus-within{outline:3px solid #8ff5ff;outline-offset:5px}
+.patch{grid-template-columns:minmax(0,1fr) auto}
+.keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,1vw,12px)}
+.keys button{padding:8px 0;min-height:64px;font-size:21px;font-weight:800;border-radius:9px;color:#fff;background:linear-gradient(#57505a,#29252b);border-color:#000;box-shadow:0 1px 0 #ffffff50 inset,0 4px 7px #000}
+.keys small{display:block;font-size:13px;font-weight:500;color:#d6cdd1}
+.keys button::before{content:"";display:block;width:22px;height:5px;border-radius:4px;margin:0 auto 7px;background:#0d0b0d;box-shadow:0 1px 0 #ffffff30}
+.keys .near::before{background:#ffb53d;box-shadow:0 0 10px #ffb53d}.keys .ok::before{background:#5dff9b;box-shadow:0 0 11px 1px #5dff9b}
+.keys [aria-pressed=true]{background:linear-gradient(#2c4c57,#183039);box-shadow:0 0 0 2px #8ff5ff,0 2px 6px #000 inset}
+.studio select,.studio .sw{background:linear-gradient(#57505a,#29252b);color:#fff;border-color:#000}.studio .sw[aria-pressed=true]{background:#fff;color:#19141a}.studio option{background:#29252b}
+#tsay{font-size:20px;font-weight:600;color:#fff;min-height:1.6em}
+@media(max-width:720px){.tun{grid-template-columns:1fr 1fr}.glass{grid-column:1/-1;grid-row:1}.patch{grid-template-columns:minmax(0,1fr)}.unit{padding-inline:22px}#tcan{height:250px}}
+</style>
+<div class="band studio"><div class="in"><h1>Eerst even stemmen</h1><p>Zet de tuner aan en sla één snaar rustig aan. Hij herkent de noot vanzelf. Tik op een snaar als je hem wilt vastzetten.</p>
+<div class="rack"><div class="unit vent"><i></i><i></i></div>
+<div class="unit tun"><i></i><i></i><i></i><i></i>
+<div class="side"><button id="pwr" aria-pressed="false" aria-label="Tuner aan of uit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M6.5 6.8a8 8 0 1 0 11 0"/></svg></button><span id="pwt">Aan</span></div>
+<div class="glass"><canvas id="tcan" role="img" aria-label="Tunerdisplay met noot, afwijking en stroboscoop"></canvas></div>
+<div class="side"><div class="knob"><b id="kb"></b><input type="range" id="a4" min="430" max="450" step="1" aria-label="Referentietoon A in hertz"></div><span id="a4t"></span></div></div>
+<div class="unit patch"><i></i><i></i><i></i><i></i><div class="keys" id="keys"></div><div class="row"><select id="tuning" aria-label="Stemming"></select><button class="sw" id="ton">Hoor de toon</button></div></div>
+<div class="unit vent"><i></i><i></i></div></div>
+<p id="tsay" role="status"></p><p>Stem altijd van laag naar hoog: draai eerst iets te laag en kom dan omhoog naar de noot. De bewegende banen onderin staan stil als je zuiver bent.</p></div></div>
 </section>
 
 <section id="v-vandaag" hidden>
@@ -418,7 +459,7 @@ $('chk').innerHTML=[['Grip','Plectrum op de zijkant van je wijsvinger, duim erop
 let mic=null;
 const micOn=async msg=>{try{ac();const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});const an=A.createAnalyser();an.fftSize=8192;const src=A.createMediaStreamSource(s);src.connect(an);mic={s,an,src};return true}catch(e){msg('De microfoon is hier niet beschikbaar of nog niet toegestaan. Gaf je net toestemming, klik dan nog een keer. Tikken werkt altijd.');return false}};
 const micOff=()=>{if(mic){mic.s.getTracks().forEach(t=>t.stop());mic.src.disconnect();mic=null}};
-const pitch=(b,sr)=>{const n=b.length;let e=0;for(const v of b)e+=v*v;if(Math.sqrt(e/n)<.008)return null;const lo=sr/1250|0,hi=Math.min(n/2|0,sr/75|0),c=new Float32Array(hi+1),w=n-hi;let mx=0;for(let l=lo;l<=hi;l++){let a=0,m=0;for(let i=0;i<w;i++){a+=b[i]*b[i+l];m+=b[i]*b[i]+b[i+l]*b[i+l]}c[l]=2*a/(m||1)}let i=lo;while(i<hi&&c[i]>0)i++;for(let j=i;j<=hi;j++)mx=Math.max(mx,c[j]);if(mx<.8)return null;for(let l=Math.max(i,lo+1);l<hi;l++)if(c[l]>.92*mx&&c[l]>=c[l-1]&&c[l]>=c[l+1]){const d=(c[l-1]-c[l+1])/(2*(c[l-1]-2*c[l]+c[l+1])||1);return 69+12*Math.log2(sr/(l+d)/440)}return null};
+const pitch=(b,sr)=>{const n=b.length;let e=0;for(const v of b)e+=v*v;if(Math.sqrt(e/n)<.008)return null;const lo=sr/1250|0,hi=Math.min(n/2|0,sr/60|0),c=new Float32Array(hi+1),w=n-hi;let mx=0;for(let l=lo;l<=hi;l++){let a=0,m=0;for(let i=0;i<w;i++){a+=b[i]*b[i+l];m+=b[i]*b[i]+b[i+l]*b[i+l]}c[l]=2*a/(m||1)}let i=lo;while(i<hi&&c[i]>0)i++;for(let j=i;j<=hi;j++)mx=Math.max(mx,c[j]);if(mx<.8)return null;for(let l=Math.max(i,lo+1);l<hi;l++)if(c[l]>.92*mx&&c[l]>=c[l-1]&&c[l]>=c[l+1]){const d=(c[l-1]-c[l+1])/(2*(c[l-1]-2*c[l]+c[l+1])||1);return 69+12*Math.log2(sr/(l+d)/440)}return null};
 /* aanslagdetectie op blokjes van 64 samples */
 const onsets=(b,t0,sr,z)=>{const r=[];for(let i=0;i+64<=b.length;i+=64){let e=0;for(let j=i;j<i+64;j++)e+=b[j]*b[j];e=Math.sqrt(e/64);const t=t0+i/sr;if(e>.012&&e>2.2*z.slow&&t-z.last>.09){z.last=t;z.hit={t,v:e};r.push(z.hit)}else if(z.hit&&t-z.last<.04)z.hit.v=Math.max(z.hit.v,e);z.slow+=(e-z.slow)*(e>z.slow?.12:.04)}return r};
 
@@ -434,6 +475,44 @@ const meter=async m=>{if(T?.name=='meter')return stop();stop();const say=x=>$('s
  if(m){const buf=new Float32Array(8192);pt=A.currentTime;const poll=()=>{if(!mic||!hits)return;const n=A.currentTime,c=Math.min(8192,Math.round((n-pt)*A.sampleRate));if(c>=64){mic.an.getFloatTimeDomainData(buf);const lat=(A.outputLatency||0)+.02;for(const h of onsets(buf.subarray(8192-c),n-c/A.sampleRate-lat,A.sampleRate,z))hits.push(h);pt=n}setTimeout(poll,15)};poll()}};
 $('sgo').onclick=()=>meter(0);$('smic').onclick=()=>meter(1);$('sb').oninput=e=>$('sbv').textContent=e.target.value+' bpm';$('sbv').textContent='80 bpm';
 $('tapb').onpointerdown=tapHit;addEventListener('keydown',e=>{if(e.code=='Space'&&hits){e.preventDefault();if(!e.repeat)tapHit()}});addEventListener('keyup',e=>{if(e.code=='Space'&&hits)e.preventDefault()});
+
+/* tuner */
+const TUN={std:['Standaard',[40,45,50,55,59,64]],half:['Halve toon lager',[39,44,49,54,58,63]],dropd:['Drop D',[38,45,50,55,59,64]],dadgad:['DADGAD',[38,45,50,55,57,62]],openg:['Open G',[38,43,50,55,59,62]],dropc:['Drop C',[36,43,48,53,57,62]]};
+const TN=['C','C#','D','Eb','E','F','F#','G','G#','A','Bb','B'],GLY={A:'01110100011000111111100011000110001',B:'11110100011000111110100011000111110',C:'01110100011000010000100001000101110',D:'11110100011000110001100011000111110',E:'11111100001000011110100001000011111',F:'11111100001000011110100001000010000',G:'01110100011000010111100011000101111','#':'00000010101111101010111110101000000',b:'10000100001011011001100011100110110','-':'00000000000000011111000000000000000'};
+let tu={on:false,lock:-1,c:null,shown:0,m:null,hist:[],ph:0,ok:0,seen:0,done:new Set(),quiet:0,raf:0,lt:0};
+const tun=()=>TUN[st.tun]||TUN.std,a4=()=>st.a4>=430&&st.a4<=450?st.a4:440;
+const drawKeys=()=>{$('keys').innerHTML=tun()[1].map((m,i)=>`<button data-i="${i}" aria-pressed="${tu.lock==i}" aria-label="Snaar ${6-i}, ${TN[m%12]}">${TN[m%12]}<small>${6-i}</small></button>`).join('');lamps()};
+const lamps=()=>{[...$('keys').children].forEach((b,i)=>{b.classList.toggle('ok',tu.done.has(i));b.classList.toggle('near',tu.near==i&&!tu.done.has(i))})};
+const drawT=()=>{$('tuning').innerHTML=Object.entries(TUN).map(([k,t])=>`<option value="${k}">${t[0]}</option>`).join('');$('tuning').value=TUN[st.tun]?st.tun:'std';$('a4').value=a4();knob();drawKeys();cancelAnimationFrame(tu.raf);tu.lt=0;paint();if(!tu.on)$('tsay').textContent='De tuner staat uit. Zonder microfoon kun je met “Hoor de toon” op gehoor stemmen.'};
+const knob=()=>{$('kb').style.transform=`rotate(${(a4()-440)*13}deg)`;$('a4t').textContent=`A = ${a4()} Hz`};
+$('a4').oninput=e=>{st.a4=+e.target.value;tu.done.clear();lamps();knob();save()};
+$('tuning').onchange=e=>{st.tun=e.target.value;tu.lock=-1;tu.done.clear();save();drawKeys()};
+$('keys').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;tu.lock=tu.lock==i?-1:i;tu.hist=[];drawKeys();$('keys').children[i].focus()};
+$('ton').onclick=()=>{ac();const m=tun()[1][Math.max(0,tu.lock)]+12*Math.log2(a4()/440);tu.quiet=performance.now()+2600;tu.hist=[];pluck(m,A.currentTime+.02,.9,2.2);if(tu.lock<0)$('tsay').textContent=`Dit is snaar 6, de ${TN[tun()[1][0]%12]}. Kies een andere snaar om die te horen.`};
+const tunerOff=()=>{if(!tu.on)return;tu.on=false;micOff();tu.c=null;tu.near=-1;tu.hist=[];$('pwr').setAttribute('aria-pressed',false);$('pwt').textContent='Aan';lamps()};
+/* f: gemeten midi-hoogte (A=440) naar noot en afwijking */
+const judge=(p,ref,ts,lock)=>{p-=12*Math.log2(ref/440);if(lock>=0){return{m:ts[lock],c:(p-ts[lock])*100,near:lock}}const m=Math.round(p);return{m,c:(p-m)*100,near:ts.indexOf(m)}};
+$('pwr').onclick=async()=>{if(tu.on){tunerOff();return $('tsay').textContent='De tuner staat uit.'}stop();
+ if(!await micOn(()=>$('tsay').textContent='De microfoon is hier niet beschikbaar of nog niet toegestaan. Gaf je net toestemming, zet de tuner dan nog een keer aan. Op gehoor stemmen kan met “Hoor de toon”.'))return;
+ if(view!='stemmen')return micOff();
+ mic.an.fftSize=4096;const buf=new Float32Array(4096);tu.on=true;tu.done.clear();$('pwr').setAttribute('aria-pressed',true);$('pwt').textContent='Uit';$('tsay').textContent='Ik luister. Sla een snaar aan.';
+ const me=mic,loop=()=>{if(!tu.on||mic!==me)return;const now=performance.now();mic.an.getFloatTimeDomainData(buf);const p=now<tu.quiet?null:pitch(buf,A.sampleRate);
+  if(p!=null&&p>33&&p<88){if(tu.hist.length&&Math.abs(tu.hist.at(-1)-p)>.6)tu.hist=[];tu.hist.push(p);if(tu.hist.length>5)tu.hist.shift();if(tu.hist.length>=3){const md=[...tu.hist].sort((a,b)=>a-b)[tu.hist.length>>1],j=judge(md,a4(),tun()[1],tu.lock);tu.m=j.m;tu.c=j.c;tu.near=j.near;tu.hz=440*2**((md-69)/12);tu.seen=now;const a=Math.abs(j.c);if(a<3){if(!tu.ok)tu.ok=now;if(now-tu.ok>500&&j.near>=0)tu.done.add(j.near)}else{tu.ok=0;if(a>8&&j.near>=0)tu.done.delete(j.near)}
+   const all=tu.done.size==6;$('tsay').textContent=all&&a<3?'Alle zes de snaren zijn zuiver. Spelen maar!':a<3?`${TN[mod(j.m,12)]} is zuiver.`:`${TN[mod(j.m,12)]} is te ${j.c<0?'laag. Draai de snaar strakker.':'hoog. Draai de snaar losser.'}`;lamps()}}
+  else if(now-tu.seen>1800&&tu.c!=null){tu.c=null;tu.near=-1;tu.ok=0;tu.hist=[];lamps()}
+  setTimeout(loop,55)};loop()};
+const paint=(t=performance.now())=>{if(view!='stemmen'){tu.raf=0;return}const cv=$('tcan'),W=cv.clientWidth,H=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(cv.width!=Math.round(W*d)||cv.height!=Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+ const x=cv.getContext('2d'),dt=tu.lt?Math.min(.05,(t-tu.lt)/1000):0;tu.lt=t;x.setTransform(d,0,0,d,0,0);x.fillStyle='#050608';x.fillRect(0,0,W,H);
+ const on=tu.on&&tu.c!=null,c=on?Math.max(-50,Math.min(50,tu.c)):0;tu.shown+=(c-tu.shown)*Math.min(1,dt*12);const s=tu.shown,good=on&&Math.abs(tu.c)<3;
+ const led=(X,Y,r,col,a)=>{if(a<.05){x.fillStyle='#1d2126';x.beginPath();x.arc(X,Y,r,0,7);x.fill();return}x.fillStyle=col;x.globalAlpha=a*.2;x.beginPath();x.arc(X,Y,r*2.5,0,7);x.fill();x.globalAlpha=a;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.fillStyle='#fff';x.globalAlpha=a*.6;x.beginPath();x.arc(X,Y,r*.45,0,7);x.fill();x.globalAlpha=1};
+ const n=W<480?25:41,mid=n>>1,lx=i=>W/2+(i-mid)/mid*(W/2-22),ly=i=>26+((i-mid)/mid)**2*24;
+ for(let i=0;i<n;i++){const q=(i-mid)/mid*50,dl=Math.abs(q-s)/(50/mid),fill=on&&(q*s>0&&Math.abs(q)<Math.abs(s)),a=!on?0:good?(i==mid?1:Math.abs(i-mid)<3?.55:0):Math.max(1-dl*.7,fill?.28:0);led(lx(i),ly(i),i==mid?6:W<480?3.6:4.2,i==mid||good?'#5dff9b':Math.abs(q)<16?'#ffc247':'#ff4a42',a)}
+ x.fillStyle='#b9c4cb';x.font='600 13px Figtree,sans-serif';x.textAlign='center';for(const q of[-50,-25,25,50]){const i=mid+q/50*mid;x.fillText((q>0?'+':'−')+Math.abs(q),Math.max(18,Math.min(W-18,lx(i))),ly(i)+23)}
+ const nm=on?TN[mod(tu.m,12)]:'-',u=Math.min(15,(H-118)/7.4),nx=W/2-u*2,ny=60,col=good?'#5dff9b':'#7feaff';
+ const gl=(ch,X,Y,k)=>{for(let j=0;j<35;j++)led(X+(j%5)*k,Y+(j/5|0)*k,k*.36,col,ch&&GLY[ch][j]=='1'?(on?1:.3):0)};gl(nm[0],nx,ny,u);gl(nm[1],nx+u*5.4,ny,u*.52);
+ const big=W<480?17:24;x.font=`700 ${big}px Unbounded,sans-serif`;x.textAlign='left';x.fillStyle=on?'#eafcff':'#6d7a82';const ty=ny+u*4;x.fillText(on?(tu.c>0?'+':tu.c<0?'−':'')+Math.min(99,Math.abs(tu.c)).toFixed(W<480?0:1):'0',18,ty);x.textAlign='right';x.fillText(on?tu.hz.toFixed(1):'0.0',W-18,ty);x.font='600 14px Figtree,sans-serif';x.fillStyle='#b9c4cb';x.fillText('hertz',W-18,ty+20);x.textAlign='left';x.fillText('cent',18,ty+20);
+ tu.ph+=(on?(good?0:tu.c)*.0125:0)*dt*4;[1,2,4].forEach((k,b)=>{const bw=W/(6*k),Y=H-38+b*12,o=mod(tu.ph*bw*6,bw*2);x.fillStyle=on?col:'#1a2227';x.globalAlpha=on?.9-b*.18:1;for(let X=-2*bw+o;X<W;X+=bw*2)x.fillRect(X,Y,bw,9);x.globalAlpha=1});
+ tu.raf=requestAnimationFrame(paint)};
 
 /* notenjager */
 let g=null;const SHARP=['C','C#/Db','D','D#/Eb','E','F','F#/Gb','G','G#/Ab','A','A#/Bb','B'];
@@ -468,9 +547,9 @@ $('plan').onclick=e=>{const b=e.target.closest('button');if(b)plan[b.dataset.i].
 $('tgo').onclick=()=>{ac();if(pi>4)return reset();if(ti){clk();clearInterval(ti);ti=0}else{tEnd=Date.now()+left*1000;ti=setInterval(()=>{clk();if(!left)adv(1)},300)}clk()};$('tnext').onclick=()=>adv(0);
 
 /* schermen */
-let view='';const V=['reis','vandaag','hals','plectrum','spelen'];
-const draw=()=>{if(view=='reis')drawLevel();if(view=='hals')drawM();if(view=='vandaag'){if(!ti&&pi==0)reset();else drawP()}if(view=='plectrum'){drawSl();drawHits();dots();cancelAnimationFrame(raf);slan()}if(view=='spelen')drawN()};
-const show=()=>{const h=location.hash.slice(1),v=V.includes(h)?h:'reis';if(v!=view){stop();if(g)endHunt();view=v;V.forEach(x=>$('v-'+x).hidden=x!=v);for(const a of $('nav').children)a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');draw();scrollTo(0,0)}if(jamNext){jamNext=false;drawM();jam()}};
+let view='';const V=['reis','stemmen','vandaag','hals','plectrum','spelen'];
+const draw=()=>{if(view=='reis')drawLevel();if(view=='hals')drawM();if(view=='vandaag'){if(!ti&&pi==0)reset();else drawP()}if(view=='plectrum'){drawSl();drawHits();dots();cancelAnimationFrame(raf);slan()}if(view=='stemmen')drawT();if(view=='spelen')drawN()};
+const show=()=>{const h=location.hash.slice(1),v=V.includes(h)?h:'reis';if(v!=view){stop();if(g)endHunt();tunerOff();view=v;V.forEach(x=>$('v-'+x).hidden=x!=v);for(const a of $('nav').children)a.hash=='#'+v?(a.setAttribute('aria-current','page'),a.parentElement.scrollLeft=a.offsetLeft-a.parentElement.clientWidth/2):a.removeAttribute('aria-current');draw();scrollTo(0,0)}if(jamNext){jamNext=false;drawM();jam()}};
 roll();show();addEventListener('hashchange',show);
 let rw=innerWidth,rt;addEventListener('resize',()=>{if(innerWidth==rw)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{if(!T)draw()},150)});
 }
