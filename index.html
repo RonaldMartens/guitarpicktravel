@@ -42,7 +42,8 @@ nav{position:sticky;top:0;z-index:9;background:#141015eb;backdrop-filter:blur(18
 nav div{display:flex;gap:4px;max-width:1180px;margin:auto}
 nav a{flex:none;color:#e9e3e6;font-weight:600;text-decoration:none;padding:10px 14px;border-radius:12px}
 nav a[aria-current]{background:#fff;color:#19141a}
-@media(max-width:420px){nav{padding-inline:8px}nav div{gap:0}nav a{padding:12px 6px;font-size:14px}}
+nav div{scrollbar-width:none}nav div::-webkit-scrollbar{display:none}
+@media(max-width:600px){nav{padding-inline:8px}nav div{gap:0}nav a{padding:12px 6px;font-size:14px}}
 </style>
 <nav aria-label="Onderdelen"><div class="scroll" id="nav"><a href="#reis">Reis</a><a href="#stemmen">Stemmen</a><a href="#vandaag">Vandaag</a><a href="#hals">Modi</a><a href="#plectrum">Plectrum</a><a href="#spelen">Spelen</a></div></nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -63,7 +64,7 @@ nav a[aria-current]{background:#fff;color:#19141a}
 <section id="v-reis">
 <style>
 .hero{background-color:#2a0507;background-image:linear-gradient(90deg,#1a0406e0,#1a040680 42%,#0000 68%),url(hero.jpg);background-position:center,70% 40%;padding-bottom:clamp(110px,17vw,220px)}
-.hero h1{max-width:13em}.hero p{font-size:18px;font-weight:500;max-width:33ch}
+.hero h1{max-width:13em;font-size:clamp(29px,4vw,46px)}.hero p{font-size:18px;font-weight:500;max-width:33ch}
 @media(max-width:760px){.hero{background-image:linear-gradient(#1a0406 38%,#1a040600 62%),url(hero.jpg);background-size:auto,auto 350px;background-repeat:no-repeat;background-position:center,74% 100%;padding-bottom:290px}}
 .map{position:relative;background:linear-gradient(#0009,#0000 14% 84%,#000b),url(wood.jpg) center/cover;border-block:6px solid;border-image:linear-gradient(90deg,#d9cbb0,#f8efdc,#cfbf9f) 1;box-shadow:0 14px 30px -10px #000a;z-index:1}
 .map .str{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-evenly;z-index:1}
