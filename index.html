@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plectrumreis gitaarcursus</title>
+<meta name="claude:search" content="Interactieve Nederlandstalige gitaarcursus in acht levels voor techniek, snelheid, toonladders en modi. Je speelt mee met klinkende tabs met plectrumslagen, verkent de hals per modus, oefent de aanslaghand en doet gehoor-, noten- en timingspellen. Fotorealistische 3D-beelden van palissander, snaren en parelmoeren plectrums, met een gitaarhals als levelkaart; ook te vinden als guitar course, scale trainer of metronoom.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=Unbounded:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1f0,#121013);--card:light-dark(#fff,#1d1a1f);--ink:light-dark(#19141a,#f6f2ef);--soft:light-dark(#ebe7e5,#29252b);--line:light-dark(#dcd6d3,#39333c);--mut:light-dark(#655c63,#b5abb2);--red:#d6202a;--redtx:light-dark(#b81822,#ff8a84);--yel:#f5c02c;--blu:#5fc0dc;--blutx:light-dark(#0b6480,#7fd2ea);--dk:#19141a;--sh:0 1px 2px #0000001c,0 14px 34px -14px #00000040;--steel:linear-gradient(90deg,#4d4845,#b9b2aa 22%,#fff 45%,#d2cbc2 60%,#5a534e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Arial Black",system-ui,sans-serif;font-weight:700;line-height:1.12;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(29px,4.8vw,50px)}h2{font-size:clamp(22px,3vw,32px)}h3{font-size:17px;font-weight:500;line-height:1.25}
+p{margin:.55em 0;max-width:66ch}
+.band{padding:clamp(26px,4vw,56px) max(16px,5vw)}.in{max-width:1180px;margin:auto;position:relative}
+.pic{color:#fff;background-size:cover;background-position:center}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:clamp(18px,2.6vw,30px);margin-bottom:clamp(16px,2.4vw,26px)}
+.scroll{overflow-x:auto}
+button,select{font:600 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;min-height:46px;border-radius:14px;border:1px solid light-dark(#cfc8c5,#4a434d);background:linear-gradient(light-dark(#fff,#343037),light-dark(#efebe9,#262229));box-shadow:0 1px 0 #ffffff30 inset,0 2px 4px #0000001f;padding:9px 16px;cursor:pointer;transition:transform .08s,box-shadow .08s}
+button:active{transform:translateY(1px);box-shadow:0 1px 3px #0004 inset}
+.pic button,.pic select{background:#ffffff1f;border-color:#ffffff4d;color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.pic option{color:#19141a}
+button:disabled{opacity:.45;cursor:default}
+.go,.pic .go{background:linear-gradient(#ee4a4c,#c5141f);color:#fff;border-color:#a40f19;box-shadow:0 1px 0 #ffffff66 inset,0 6px 16px -4px #c5141f90}
+[aria-pressed=true]{background:linear-gradient(light-dark(#332c35,#fff),light-dark(#19141a,#ddd6d2));color:light-dark(#fff,#19141a);border-color:#0000}
+.pic [aria-pressed=true]{background:#fff;color:#19141a}
+:focus-visible{outline:3px solid var(--blutx);outline-offset:3px}.pic :focus-visible{outline-color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hand{background:linear-gradient(150deg,#8edaf0,#48aed0);color:#0b2530;border-radius:20px;padding:20px 22px;box-shadow:0 1px 0 #ffffff80 inset,var(--sh)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(18px,3vw,36px)}
+label{font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:light-dark(#cbc4c0,#0a080b);box-shadow:0 1px 3px #0009 inset,0 1px 0 #ffffff26}
+input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:light-dark(#cbc4c0,#0a080b);box-shadow:0 1px 3px #0009 inset}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:36px;margin-top:-14px;border-radius:7px;border:1px solid #3c3638;background:linear-gradient(90deg,#0000 46%,#d6202a 46% 54%,#0000 54%),linear-gradient(90deg,#8d8782,#f7f4f0 28%,#cfc9c3 62%,#8a837e);box-shadow:0 4px 8px #0007}
+input[type=range]::-moz-range-thumb{width:26px;height:36px;border-radius:7px;border:1px solid #3c3638;background:linear-gradient(90deg,#8d8782,#f7f4f0 28%,#d6202a 46% 54%,#cfc9c3 55%,#8a837e);box-shadow:0 4px 8px #0007}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--red);vertical-align:-5px;margin-right:6px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+nav{position:sticky;top:0;z-index:9;background:#141015eb;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff;padding:8px max(12px,5vw);border-bottom:1px solid #ffffff1c}
+nav div{display:flex;gap:4px;max-width:1180px;margin:auto}
+nav a{flex:none;color:#e9e3e6;font-weight:600;text-decoration:none;padding:10px 14px;border-radius:12px}
+nav a[aria-current]{background:#fff;color:#19141a}
+@media(max-width:420px){nav a{padding:10px 8px;font-size:15px}}
+</style>
+<nav aria-label="Onderdelen"><div class="scroll" id="nav"><a href="#reis">Reis</a><a href="#vandaag">Vandaag</a><a href="#hals">Modi</a><a href="#plectrum">Plectrum</a><a href="#spelen">Spelen</a></div></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gF"><stop stop-color="#443d39"/><stop offset=".25" stop-color="#b8b0a7"/><stop offset=".45" stop-color="#fff"/><stop offset=".65" stop-color="#cbc3b9"/><stop offset="1" stop-color="#4a433e"/></linearGradient>
+<linearGradient id="gN"><stop stop-color="#cdbf9f"/><stop offset=".4" stop-color="#fffaf0"/><stop offset="1" stop-color="#a99a7c"/></linearGradient>
+<linearGradient id="gS" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#cfc7bd"/><stop offset="1" stop-color="#57504a"/></linearGradient>
+<linearGradient id="gW" x2="0" y2="1"><stop stop-color="#fff0d2"/><stop offset=".45" stop-color="#c0a987"/><stop offset="1" stop-color="#4c3c29"/></linearGradient>
+<pattern id="gC" width="3" height="8" patternUnits="userSpaceOnUse" patternTransform="skewX(-12)"><path d="M.5 0V8" stroke="#241808" stroke-opacity=".55"/></pattern>
+<linearGradient id="gV" x2="0" y2="1"><stop stop-color="#000" stop-opacity=".6"/><stop offset=".12" stop-color="#000" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></linearGradient>
+<linearGradient id="gP" x2="1" y2="1"><stop stop-color="#f7f4ee"/><stop offset=".3" stop-color="#dfeee9"/><stop offset=".55" stop-color="#f3dfe9"/><stop offset=".8" stop-color="#dbe5f5"/><stop offset="1" stop-color="#c9bfa9"/></linearGradient>
+<radialGradient id="n0" cx=".35" cy=".28" r=".8"><stop stop-color="#fff"/><stop offset=".6" stop-color="#f1ebe4"/><stop offset="1" stop-color="#bdb1a8"/></radialGradient>
+<radialGradient id="n1" cx=".35" cy=".28" r=".8"><stop stop-color="#fff3bf"/><stop offset=".5" stop-color="#f8c738"/><stop offset="1" stop-color="#b87a0c"/></radialGradient>
+<radialGradient id="n2" cx=".35" cy=".28" r=".8"><stop stop-color="#ff8f88"/><stop offset=".45" stop-color="#d9252e"/><stop offset="1" stop-color="#860c15"/></radialGradient>
+<radialGradient id="n3" cx=".35" cy=".28" r=".8"><stop stop-color="#e6faff"/><stop offset=".5" stop-color="#5fcbe9"/><stop offset="1" stop-color="#1b7f9f"/></radialGradient>
+<radialGradient id="n4"><stop offset=".5" stop-color="#7fe0fb" stop-opacity=".95"/><stop offset="1" stop-color="#7fe0fb" stop-opacity="0"/></radialGradient>
+<linearGradient id="gB" x2="0" y2="1"><stop stop-color="#0e3a4b"/><stop offset="1" stop-color="#2b7f9b"/></linearGradient></defs></svg>
+<main>
+<section id="v-reis">
+<style>
+.hero{background-color:#2a0507;background-image:linear-gradient(90deg,#1a0406e0,#1a040680 42%,#0000 68%),url(hero.jpg);background-position:center,70% 40%;padding-bottom:clamp(110px,17vw,220px)}
+.hero h1{max-width:13em}.hero p{font-size:18px;font-weight:500;max-width:33ch}
+@media(max-width:760px){.hero{background-image:linear-gradient(#1a0406 38%,#1a040600 62%),url(hero.jpg);background-size:auto,auto 350px;background-repeat:no-repeat;background-position:center,74% 100%;padding-bottom:290px}}
+.map{position:relative;background:linear-gradient(#0009,#0000 14% 84%,#000b),url(wood.jpg) center/cover;border-block:6px solid;border-image:linear-gradient(90deg,#d9cbb0,#f8efdc,#cfbf9f) 1;box-shadow:0 14px 30px -10px #000a;z-index:1}
+.map .str{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-evenly;z-index:1}
+.map .str i{display:block;background:linear-gradient(#fffdf8,#c4bbb0 45%,#5b534c);box-shadow:0 5px 4px #0009}
+.map .str i:nth-child(n+4){background:repeating-linear-gradient(98deg,#0006 0 1px,#0000 1px 3px),linear-gradient(#fff2d8,#bfa988 45%,#54432f)}
+.frets{display:grid;grid-template-columns:repeat(8,1fr);position:relative}
+.frets button{border:0;border-radius:0;background:none;box-shadow:none;height:clamp(140px,18vw,200px);padding:0;position:relative;color:#fff;transform:none}
+.frets button::after{content:"";position:absolute;inset:0 -4px 0 auto;width:8px;background:var(--steel);box-shadow:3px 0 5px #0009,-1px 0 2px #0008;z-index:1}
+.frets button:last-child::after{right:0}
+.frets b{display:grid;place-items:center;width:clamp(34px,6vw,62px);aspect-ratio:1;margin:auto;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff,#fff0 42%),conic-gradient(from 40deg,#e8f3ee,#f6e3ec,#dfeaf8,#fbf4e0,#d9efe9,#f0e0f2,#e8f3ee);box-shadow:0 0 0 2px #1c0c08,0 2px 5px #000b,0 -3px 7px #7a6b8055 inset;color:#241a22;font:700 clamp(14px,2.2vw,23px) Unbounded,sans-serif;position:relative;z-index:2;transition:transform .15s}
+.frets button:hover b{transform:scale(1.07)}
+.frets .done b{background:radial-gradient(circle at 32% 26%,#fff8dc,#fff0 45%),linear-gradient(140deg,#ffd964,#c98a10)}
+.frets img{position:absolute;left:50%;top:-50px;width:clamp(44px,6vw,62px);transform:translateX(-50%);display:none;z-index:3;filter:drop-shadow(0 8px 6px #0009)}
+.frets [aria-pressed=true]{background:radial-gradient(closest-side,#ffd9a855,#0000)}.frets [aria-pressed=true] img{display:block;animation:hop .5s infinite alternate ease-out}
+@keyframes hop{to{transform:translate(-50%,-7px)}}
+.names{display:grid;grid-template-columns:repeat(8,1fr);background:#19141a;color:#e9e0dc;text-align:center;font-size:13px;font-weight:600;line-height:1.2;padding:16px 0 12px}.names span{padding:0 5px}
+@media(max-width:760px){.names{display:none}}
+.head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:start}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+.exs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0 14px}
+@media(max-width:640px){.exs{grid-template-columns:minmax(0,1fr)}}
+.exs button{text-align:left;display:block;padding:14px 16px}.exs small{display:block;font-weight:500;font-size:14px;margin-top:3px;opacity:.8}
+.exs i{display:block;height:6px;border-radius:9px;background:#8a7f8655;margin-top:11px;overflow:hidden}.exs i b{display:block;height:100%;background:linear-gradient(90deg,#ee4a4c,#c5141f)}
+.amp{background:linear-gradient(#ffffff14,#0000 90px),linear-gradient(160deg,#322d35,#1b171d 60%);color:#f7f3f0;border-radius:28px;padding:clamp(15px,2.6vw,30px);box-shadow:0 1px 0 #ffffff40 inset,0 0 0 1px #000,0 30px 60px -24px #000000a6;scroll-margin-top:70px}
+.amp button,.amp select{background:linear-gradient(#4a434e,#2c272f);border-color:#0d0b0e;color:#fff;box-shadow:0 1px 0 #ffffff38 inset,0 3px 6px #0007}
+.amp option{background:#2c272f}
+.amp .go{background:linear-gradient(#ff5d5c,#c5141f);min-width:128px;min-height:58px;border-radius:18px;font-size:18px;box-shadow:0 1px 0 #ffffff80 inset,0 8px 22px -4px #e0252e99}
+.led::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px;background:#120d10;box-shadow:0 1px 1px #ffffff38,0 1px 2px #000 inset}
+.amp .led[aria-pressed=true]{background:linear-gradient(#262128,#39333c);color:#fff;box-shadow:0 2px 5px #0009 inset}
+.led[aria-pressed=true]::before{background:#ff4b48;box-shadow:0 0 10px 2px #ff4b48a0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.top h3{font-size:20px;font-weight:700}.top p{margin:.3em 0;color:#d6cdd2}
+#pick{width:104px;height:125px;flex:none;filter:drop-shadow(0 12px 10px #000a)}#pick g{transition:transform .06s}
+.tab{background:#fbfaf8;border-radius:16px;margin:16px 0;box-shadow:0 2px 8px #0006 inset}
+.tab svg{display:block}
+.nk{border-radius:14px;overflow:hidden;box-shadow:0 10px 22px -8px #000b}.nk svg{display:block}
+.nk .n .g{opacity:0}.nk .n.on .g{opacity:1}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;margin-top:20px}
+#bpmv{font:700 34px/1 Unbounded,sans-serif;color:#fff;background:#0b090c;border-radius:14px;padding:14px 12px;min-width:3.2em;text-align:center;box-shadow:0 2px 8px #000 inset,0 1px 0 #ffffff2e}
+@media(max-width:560px){.ctl{grid-template-columns:minmax(0,1fr) auto}.ctl label{grid-column:1/-1;grid-row:2}}
+.mis{list-style:none;padding:0;margin:14px 0 0}.mis li{padding:12px 0;border-top:1px solid var(--line)}
+.mis label{font-weight:400;display:grid;grid-template-columns:auto 1fr;gap:6px}
+</style>
+<div class="band hero pic"><div class="in">
+<h1>Zes snaren, acht levels, één plectrum</h1>
+<p>Speel je een weg over de hals: van een ontspannen aanslag naar vlotte ladders en modi met karakter. Tik een positiestip aan om te beginnen.</p>
+</div></div><div class="map"><div class="str" id="mapstr"></div><div class="frets" id="map"></div></div><div class="names" id="names"></div>
+<div class="band"><div class="in">
+<div class="head"><div><h2 id="lt"></h2><p id="lp" style="font-size:18px"></p><p id="lw"></p></div>
+<div class="hand"><h3>Je plectrumhand</h3><p id="lh" style="margin-bottom:0"></p></div></div>
+<div class="exs" id="exs"></div>
+<div class="amp">
+<div class="top"><div><h3 id="et"></h3><p id="ed"></p></div>
+<svg id="pick" viewBox="0 0 100 120" role="img" aria-label="Slagrichting"><g id="pickg"><image href="pk.png" width="100" height="120"/><g fill="none" stroke-width="12" stroke="#fff" stroke-opacity=".82"><path id="pd0" d="M36 64V36h28v28"/></g><path id="pd" d="M36 64V36h28v28" fill="none" stroke="#0b2530" stroke-width="6.5"/><path id="pu" d="M35 35l15 32 15-32" fill="none" stroke="#0b2530" stroke-width="6.5" style="display:none"/></g></svg></div>
+<div class="tab scroll" id="tab" tabindex="0" aria-label="Tabulatuur"></div>
+<div><div class="nk" id="exneck"></div></div>
+<div class="ctl"><button class="go" id="play">Speel mee</button><label for="bpm">Tempo<input type="range" id="bpm" min="30" max="200"></label><span id="bpmv"></span></div>
+<div class="row" style="margin-top:12px">
+<select id="how" aria-label="Oefenvorm"><option value="vast">Vast tempo</option><option value="trap">Trap: elke ronde +3</option><option value="burst">Burst: 3× rustig, 1× vol</option></select>
+<button id="turn" class="led" aria-pressed="false">Om en om</button><button id="tone" class="led" aria-pressed="false">Crunch</button><button id="gtr" class="led" aria-pressed="false">Alleen klik</button></div>
+<p id="hint" style="font-size:15px"></p>
+<div class="row"><button id="log"></button><span id="best" role="status"></span></div>
+</div>
+<div class="cols" style="margin-top:26px"><div class="card"><h3>Missies zonder scherm</h3><ul class="mis" id="mis"></ul></div>
+<div class="card"><h3>Klaar voor de volgende fret?</h3><p id="lg"></p><div class="row"><button id="done"></button><button id="nextl">Volgend level</button></div>
+<p style="font-size:14px;color:var(--mut)">⊓ is een neerslag, V een opslag. Stop direct bij pijn of tinteling en schud je handen los. Snelheid groeit uit ontspanning, niet uit doorbijten.</p></div></div>
+</div></div>
+</section>
+
+<section id="v-vandaag" hidden>
+<style>
+.day{background:#d8ab1f;color:#1f1503;padding-bottom:0}
+.strip{height:clamp(170px,30vw,420px);margin:0 calc(-1*max(16px,5vw));background:url(picks.jpg) 40% 50%/cover;-webkit-mask:linear-gradient(#0000,#000 28%);mask:linear-gradient(#0000,#000 28%)}
+.day p{font-weight:500}.day button{background:#ffffff8c;border-color:#7a520266}
+.day [aria-pressed=true]{background:#19141a;color:#fff}
+.day #tgo{background:linear-gradient(#332c35,#19141a);color:#fff;min-width:138px;min-height:54px}
+#clock{font:700 clamp(60px,12vw,116px)/1 Unbounded,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.plan{list-style:none;margin:12px 0 0;padding:0}.plan li{display:grid;grid-template-columns:5.4em minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border-top:1px solid var(--line)}
+.plan li.now{background:var(--soft);border-radius:16px;border-color:#0000}
+.plan b{font:700 18px Unbounded,sans-serif;color:var(--redtx)}.plan p{margin:0}
+@media(max-width:560px){.plan li{grid-template-columns:minmax(0,1fr);gap:6px}.plan button{justify-self:start}}
+.wk{display:flex;gap:clamp(4px,2vw,20px);margin-top:16px}.wk span{flex:1;max-width:84px;text-align:center;font-size:14px;font-weight:600}.wk i{display:grid;place-items:center;aspect-ratio:5/6;background:url(pk.png) center/contain no-repeat;margin-bottom:5px;font:700 17px Unbounded,sans-serif;color:#0b2530;filter:grayscale(1) opacity(.28)}.wk .y i{filter:drop-shadow(0 6px 6px #0005)}
+</style>
+<div class="band day"><div class="in cols" style="align-items:center"><div><h1>Wat speel je vandaag?</h1><p>Kies hoeveel tijd je hebt. Het plan past zich aan je huidige level aan en begint altijd bij je plectrumhand.</p><div class="row" id="mins"></div></div>
+<div><div id="clock">0:00</div><p id="cnow" style="font-weight:600"></p><div class="row"><button id="tgo"></button><button id="tnext">Sla over</button></div></div></div><div class="strip"></div></div>
+<div class="band"><div class="in"><div class="card"><h2>Je speelplan</h2><ol class="plan" id="plan"></ol></div><div class="card"><h2>Afgelopen zeven dagen</h2><div class="wk" id="wk"></div><p style="font-size:15px;color:var(--mut)">Afgeronde blokken tellen mee, in minuten. Vijf korte sessies werken beter dan één marathon.</p></div></div></div>
+</section>
+
+<section id="v-hals" hidden>
+<style>
+#mband{background-size:cover;background-position:center;transition:background-color .35s,color .35s;padding-block:clamp(30px,5vw,70px)}
+.sun{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:26px 0 8px;border-radius:20px;padding:7px;background:#141015;box-shadow:0 1px 0 #ffffff40 inset,0 18px 34px -12px #000a}
+.sun button,.sun button[aria-pressed]{border:0;border-radius:13px;padding:12px 2px;min-height:80px;font-size:clamp(13px,1.8vw,17px);box-shadow:0 2px 0 #ffffff59 inset,0 -6px 12px #0003 inset}
+.sun button[aria-pressed=true]{outline:3px solid #fff;outline-offset:-5px;box-shadow:0 5px 14px #0008 inset}
+@media(max-width:620px){.sun{grid-template-columns:repeat(2,minmax(0,1fr))}.sun button,.sun button[aria-pressed]{min-height:52px;font-size:16px}.sun button:last-child{grid-column:1/-1}}
+.ends{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
+.tri{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.deg{display:grid;gap:6px;margin:18px 0;text-align:center}.deg div{padding:11px 0;border-radius:14px;background:var(--soft);font-weight:800}.deg small{display:block;font-weight:500;font-size:14px}.deg .c{background:linear-gradient(#ee4a4c,#c5141f);color:#fff}.deg .r{background:linear-gradient(#ffdc72,#e2a41b);color:#19141a}
+</style>
+<div class="band" id="mband"><div class="in"><h1 id="mt"></h1><p id="mm" style="font-size:19px;font-weight:600"></p>
+<div class="sun" id="sun"></div><div class="ends"><span>Zonkant</span><span>Schaduwkant</span></div></div></div>
+<div class="band"><div class="in"><div class="card">
+<div class="row" style="margin-bottom:16px"><label for="root">Grondtoon</label><select id="root"></select><select id="other" aria-label="Andere ladders"></select><select id="posi" aria-label="Weergave hals"></select><button id="lab" aria-pressed="false">Toon intervallen</button><button id="rel" aria-pressed="false">Zelfde noten, ander thuis</button></div>
+<div class="scroll" id="hs" tabindex="0" aria-label="Gitaarhals"><div class="nk" id="mneck"></div></div>
+<div class="deg" id="deg"></div>
+<div class="row"><button class="go" id="mplay">Hoor de ladder</button><button id="jam">Start jamband</button><label for="jbpm" style="flex:1 1 180px;max-width:300px">Jamtempo <span id="jv"></span><input type="range" id="jbpm" min="60" max="160"></label><span id="jch" role="status" style="font-weight:800;font-size:26px"></span></div></div>
+<div class="cols tri"><div class="card"><h3>Zo laat je hem spreken</h3><p id="mx"></p></div><div class="card"><h3 id="rt"></h3><p id="rx"></p></div><div class="hand" style="align-self:start"><h3>Plectrumopdracht</h3><p id="mh" style="margin-bottom:0"></p></div></div>
+</div></div>
+</section>
+
+<section id="v-plectrum" hidden>
+<style>
+.blue{background-color:#06232f;background-image:linear-gradient(90deg,#041922f0 22%,#04192280 42%,#0000 56%),url(macro.jpg);background-size:auto,max(126%,1100px) auto;background-position:center,0 24%;padding-block:clamp(40px,8vw,110px)}
+.blue h1{max-width:9em}.blue p{max-width:40ch;font-size:18px;font-weight:500}
+@media(max-width:760px){.blue{background-image:linear-gradient(#041922 36%,#04192200 58%),url(macro.jpg);background-size:auto,auto 350px;background-repeat:no-repeat;background-position:center,64% 100%;padding-bottom:310px}}
+#esc{width:100%;display:block;border-radius:18px;box-shadow:var(--sh)}
+.hits{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}.hits div{flex:1 1 38px;max-width:72px;text-align:center;font:800 22px Figtree,sans-serif;background:linear-gradient(150deg,#8edaf0,#48aed0);color:#0b2530;border-radius:13px;padding:9px 0;box-shadow:0 1px 0 #ffffff90 inset,0 3px 6px #0003}.hits small{display:block;font:600 13px Figtree,sans-serif}
+.hits span{align-self:center;font-weight:800;font-size:14px;color:var(--redtx);flex:0 0 auto}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:4px 36px;padding:0;margin:14px 0 0;list-style:none}.chk li{padding:14px 0;border-top:1px solid var(--line)}
+#tapb{width:100%;min-height:130px;font-size:19px;color:#fff;border:1px solid #000;border-radius:22px;background:radial-gradient(120% 140% at 50% 0,#4b4450,#201b22);box-shadow:0 2px 0 #ffffff40 inset,0 -8px 18px #0008 inset,0 10px 20px -8px #0009;touch-action:manipulation;user-select:none;-webkit-user-select:none;margin-top:8px}
+#tapb:active{background:radial-gradient(120% 140% at 50% 0,#6cc9e4,#1f7f9f)}
+#dots{width:100%;height:170px;display:block;margin-top:12px}
+.big{font:700 32px/1.1 Unbounded,sans-serif;color:var(--redtx);display:block}
+</style>
+<div class="band blue pic"><div class="in"><h1>De ontsnapping van het plectrum</h1><p>Bij een snaarwissel moet je plectrum bóven de snaren uitkomen. De baan van je hand bepaalt na welke slag dat lukt.</p></div></div>
+<div class="band"><div class="in"><div class="card cols" style="align-items:center"><div><h2>Kies je baan</h2><p>Je kijkt langs de snaren. Links is het plafond, rechts de vloer.</p><div class="row" id="slants"></div><p id="stx" style="min-height:6.2em"></p></div>
+<svg id="esc" viewBox="0 0 640 340" role="img" aria-label="Animatie van de plectrumbaan"></svg></div>
+<div class="card"><h2>Welke slag valt waar?</h2><p>Kies hoeveel noten je per snaar speelt en zie meteen waar de lastige wissel zit.</p>
+<div class="row"><select id="nps" aria-label="Noten per snaar"><option value="1">1 noot per snaar</option><option value="2">2 noten per snaar</option><option value="3" selected>3 noten per snaar</option><option value="4">4 noten per snaar</option></select><select id="ndir" aria-label="Richting"><option value="1">Naar de hoge e</option><option value="-1">Naar de lage E</option></select><select id="ntech" aria-label="Techniek"><option value="alt">Om en om (alternate)</option><option value="eco">Economy</option></select></div>
+<div class="hits" id="hits"></div><p id="hx"></p>
+</div><div class="card"><h2>Strak-o-meter</h2><p>Demp de snaren met links en speel 32 achtsten mee, om en om. Je ziet hoe gelijk je neer- en opslagen vallen. Met de microfoon vergelijk ik ook hun volume. Een koptelefoon houdt de klik uit de meting.</p>
+<div class="row"><button class="go" id="sgo">Start met tikken</button><button id="smic">Start met gitaar en microfoon</button><label for="sb" style="flex:1 1 170px;max-width:280px">Tempo <span id="sbv"></span><input type="range" id="sb" min="50" max="120" value="80"></label><label><input type="checkbox" id="sq">Klik stil na aftellen</label></div>
+<p id="sst" role="status" style="font-weight:600"></p><button id="tapb">Tik hier, of gebruik de spatiebalk</button>
+<svg id="dots" role="img" aria-label="Afwijking per slag"></svg><div class="cols" id="sres"></div>
+</div><div class="card"><h2>Zes checks van een halve minuut</h2><ul class="chk" id="chk"></ul></div></div></div>
+</section>
+
+<section id="v-spelen" hidden>
+<style>
+.game{background:radial-gradient(90% 130% at 80% 0,#ffd860,#eeae1c 55%,#d08c0a);color:#1f1503}.game p{font-weight:500}
+.game button,.game select{background:#ffffff8c;border-color:#7a520266;color:#1f1503}.game #ngo{background:linear-gradient(#332c35,#19141a);color:#fff}
+.ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}.ch button{min-height:84px;padding:6px;overflow-wrap:anywhere;border-radius:18px;box-shadow:0 2px 0 #ffffff59 inset,0 -6px 12px #0003 inset,0 6px 12px -4px #0006}
+@media(max-width:520px){.ch{grid-template-columns:minmax(0,1fr)}.ch button{min-height:54px}}
+#tgt{font:700 clamp(24px,4.6vw,42px)/1.15 Unbounded,sans-serif;letter-spacing:-.03em;margin:18px 0 12px}
+.dcb{background-color:#141116;background-image:linear-gradient(#100d12d9,#100d1266 30%,#0000 55%,#100d12cc),url(dice.jpg);background-position:center,center 55%}
+.dice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:clamp(200px,32vw,400px)}.dice div{background:#1a151cbf;border:1px solid #ffffff38;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:22px;padding:18px 20px;font-size:15px}.dice .h{background:#1d7f9ecc}.dice b{display:block;font:500 19px/1.3 Unbounded,sans-serif;margin-top:5px}
+@media(max-width:760px){.dcb{background-size:auto,auto 62%;background-repeat:no-repeat;background-position:center,42% 22%}}
+</style>
+<div class="band game"><div class="in"><h1>Notenjager</h1><p>Vind de gevraagde noot, zestig seconden lang. Tik op de hals of speel hem op je eigen gitaar.</p>
+<div class="row"><button id="ngo">Speel met tikken</button><button id="nmic">Speel met gitaar en microfoon</button><select id="nlev" aria-label="Moeilijkheid"><option value="0">Alleen stamtonen</option><option value="1">Alle twaalf noten</option></select></div>
+<div id="tgt" role="status">Klaar voor de jacht?</div><p id="nst"></p><div class="scroll" tabindex="0" aria-label="Speelhals"><div class="nk" id="nneck"></div></div></div></div>
+<div class="band pic dcb"><div class="in"><h2>Jamdobbelstenen</h2><p>Beperkingen maken vindingrijk. Gooi, zet de band aan en houd je twee minuten aan de opdracht.</p><div class="row"><button class="go" id="roll">Gooi</button><button id="rjam">Open met jamband</button></div><div class="dice" id="dice"></div></div></div>
+<div class="band"><div class="in"><div class="card"><h2>Modusproever</h2><p>Luister naar de ladder boven een grondtoon. Welke kleur hoor je?</p><button class="go" id="qgo">Laat horen</button><div class="ch" id="qch"></div><p id="qst" role="status"></p></div></div></div>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),rnd=a=>a[Math.random()*a.length|0],mod=(a,b)=>((a%b)+b)%b;
+const OPEN=[40,45,50,55,59,64],SN=['lage E','A','D','G','B','hoge e'],LET='CDEFGAB',LS=[0,2,4,5,7,9,11];
+const ROOTS=['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+const semi=l=>{const m=l.match(/^([b#]*)(\d)$/);return LS[m[2]-1]+(m[1][0]=='b'?-m[1].length:m[1].length)};
+const spell=(r,l)=>{const n=+l.slice(-1),i=(LET.indexOf(ROOTS[r][0])+n-1)%7;let d=mod(r+semi(l)-LS[i]+6,12)-6;return LET[i]+(d<0?'b'.repeat(-d):'#'.repeat(d))};
+const M={
+lyd:{n:'Lydisch',c:'#ffd23f',f:'#2b1315',d:'1 2 3 #4 5 6 7',k:'#4',v:[1,2],m:'Zwevend, dromerig, net niet geland',x:'Laat de #4 hangen en los hem op naar de 5. Vermijd de gewone 4, want dan ben je terug in majeur.',s:'Luistertip: “Flying in a Blue Dream” van Joe Satriani.',h:'Speel de #4 steeds met een zachte opslag en de 5 met een stevige neerslag.'},
+ion:{n:'Ionisch',c:'#ffab3d',f:'#2b1315',d:'1 2 3 4 5 6 7',k:'7',v:[1,4],m:'Open, stralend, helemaal thuis',x:'Dit is de gewone majeurladder. De 7 trekt naar de 1; stel die stap uit en je bouwt spanning op.',s:'Luistertip: “Vader Jacob” is Ionisch in zijn zuiverste vorm.',h:'Leg een accent op elke eerste noot van de tel en houd de rest fluisterzacht.'},
+mix:{n:'Mixolydisch',c:'#f4814a',f:'#2b1315',d:'1 2 3 4 5 6 b7',k:'b7',v:[1,'b7'],m:'Stoer, relaxed, met modder aan de laarzen',x:'Combineer de grote terts met de b7. Een kleine bend van de b3 naar de 3 maakt het bluesy.',s:'Luistertip: “Norwegian Wood” van The Beatles.',h:'Speel dicht bij de brug met licht gedempte snaren en laat alleen de b7 open klinken.'},
+dor:{n:'Dorisch',c:'#c7355c',f:'#fff',d:'1 2 b3 4 5 6 b7',k:'6',v:[1,4],m:'Mineur met een knipoog',x:'De grote 6 is je geheime ingrediënt. Speel hem op het tweede akkoord, daar is hij de terts.',s:'Luistertip: “So What” van Miles Davis.',h:'Speel achtsten met iets zwaardere opslagen. Dat geeft Dorisch zijn swing.'},
+aeo:{n:'Aeolisch',c:'#3f5fa8',f:'#fff',d:'1 2 b3 4 5 b6 b7',k:'b6',v:[1,'b6'],m:'Melancholiek, meeslepend',x:'Dit is natuurlijk mineur. De b6 zucht naar de 5; geef die halve stap de tijd.',s:'Luistertip: “Losing My Religion” van R.E.M.',h:'Speel lange noten met veel plectrumdiepte en korte noten met alleen het puntje.'},
+phr:{n:'Frygisch',c:'#6d3585',f:'#fff',d:'1 b2 b3 4 5 b6 b7',k:'b2',v:[1,'b2'],m:'Spaans, dreigend, gloeiend',x:'Cirkel rond de grondtoon: 1, b2, 1. Meer heb je bijna niet nodig.',s:'Luistertip: “Wherever I May Roam” van Metallica.',h:'Speel de 1 en b2 als strakke tremolo. Kleine pols, losse schouder.'},
+loc:{n:'Locrisch',c:'#33203f',f:'#fff',d:'1 b2 b3 4 b5 b6 b7',k:'b5',v:[1,'b2'],m:'Onrustig, wankel, nergens thuis',x:'Zelfs de kwint is verlaagd, dus rust vind je hier nauwelijks. Gebruik hem als kruidig moment en keer terug.',s:'Luistertip: de baslijn van “Army of Me” van Björk.',h:'Alleen neerslagen, kort en droog afgedempt met de muis van je hand.'}};
+const OTH={pmi:{n:'Mineur pentatonisch',d:'1 b3 4 5 b7',k:'b3',p:'aeo'},pma:{n:'Majeur pentatonisch',d:'1 2 3 5 6',k:'6',p:'ion'},blu:{n:'Blues',d:'1 b3 4 b5 5 b7',k:'b5',p:'dor'},har:{n:'Harmonisch mineur',d:'1 2 b3 4 5 b6 7',k:'7',p:'aeo'}};
+const MK=Object.keys(M),IONDEG={ion:0,dor:2,phr:4,lyd:5,mix:7,aeo:9,loc:11},S=k=>M[k]||OTH[k],D=k=>S(k).d.split(' ');
+
+/* ladders en oefeningen */
+const ladder=(root,labs,nps,deg=0)=>{let f=mod(root+semi(labs[deg])-4,12);if(f<1)f=12;const base=40+f-semi(labs[deg]),o=[];
+ for(let i=0;i<nps*6;i++){const j=deg+i,l=labs[j%labs.length],mi=base+semi(l)+12*Math.floor(j/labs.length),s=i/nps|0;o.push({s,f:mi-OPEN[s],l,root:l=='1'})}return o};
+const N=(s,f)=>({s,f}),R={r:1},run=(s,fs)=>fs.map(f=>N(s,f)),rep=(a,n)=>Array.from({length:n},()=>a).flat();
+const upd=a=>[...a,...a.slice(0,-1).reverse()];
+const seqn=(a,n)=>a.slice(0,a.length-n+1).flatMap((_,i)=>a.slice(i,i+n)).concat(a.at(-1));
+const strokes=(q,eco)=>{let u=0,p=null;return q.map(n=>{if(n.r){p=null;return n}if(!p)u=0;else if(eco&&n.s>p.s&&!u)u=0;else if(eco&&n.s<p.s&&u)u=1;else u=1-u;p=n;return{...n,u}})};
+const pad=(q,sub)=>{q=[...q];while(q.length%(sub*2))q.push(R);return q};
+const pen=()=>ladder(9,D('pmi'),2),gma=()=>ladder(7,D('ion'),3),cma=()=>ladder(0,D('ion'),3),am=k=>ladder(9,D(k),3);
+const E=(t,d,q,sub,bpm,goal,eco)=>({t,d,q,sub,bpm,goal,eco});
+const L=[
+{t:'De motor',p:'Eerst de aanslag, dan pas de vingers. Een gelijkmatige motor maakt elke ladder makkelijker.',w:'Je speelt nu nog bijna op één plek, zodat je alle aandacht aan rechts kunt geven. Klinken neer- en opslag even hard? Dan loopt de motor.',h:'Laat maar een paar millimeter plectrumpunt zien. Knijp zo zacht dat iemand het plectrum net uit je hand kan trekken. Beweeg vanuit de pols, met een losse schouder.',
+e:[E('Eén snaar, één gedachte','Vier slagen per noot. Links doet weinig, rechts leidt.',()=>[5,6,8,6].flatMap(f=>run(4,[f,f,f,f])),2,70,130),
+E('De spin','Eén vinger per fret, over alle snaren heen en terug. Laat vingers liggen tot ze nodig zijn.',()=>{const a=[0,1,2,3,4,5].flatMap(s=>run(s,[5,6,7,8]));return[...a,...[...a].reverse()]},2,60,120),
+E('Drie tegen de stroom','Triolen: het accent valt om en om op een neer- en een opslag. Overdrijf dat accent.',()=>rep(run(4,[8,7,5]),8),3,50,100)],
+m:['Speel twee minuten op gedempte snaren mee met een favoriet nummer.','Speel dezelfde noot van fluisterzacht naar hard, zonder harder te knijpen.','Film je rechterhand een halve minuut. Zie je je schouder omhoogkruipen?'],g:'Je kunt een minuut achtsten spelen zonder spanning in je onderarm.'},
+{t:'Vijf noten, één doos',p:'De mineur pentatonische ladder in A: vijf noten, twee per snaar, eindeloos bruikbaar.',w:'Met twee noten per snaar begint op weg omhoog elke snaar met een neerslag. Je plectrum wisselt dan steeds na een opslag, wat voor veel spelers prettig voelt.',h:'Kantel het plectrum een tikje, zodat het na de opslag vanzelf boven de snaren uitkomt. Bekijk de animatie onder Plectrum.',
+e:[E('De doos in en uit','Omhoog en omlaag door de eerste positie. Laat elke noot uitklinken tot de volgende.',()=>upd(pen()),2,70,140),
+E('Trapje van vier','Speel vier noten, stap één terug en ga verder. De ladder wordt meteen muziek.',()=>seqn(pen(),4),4,45,90),
+E('Snaarspringer','Eerst buitenom, daarna binnendoor over dezelfde twee snaren. Merk welke route je lastiger vindt.',()=>[...rep([N(2,7),N(3,7)],8),...rep([N(3,7),N(2,7)],8)],2,60,130)],
+m:['Bedenk een lick met precies drie noten en speel hem op vijf manieren.','Zing de noot die je gaat spelen voordat je hem speelt.','Sla elke tweede noot aan met een opslag, ook als je alleen maar rommelt.'],g:'De doos lukt vloeiend zonder naar je linkerhand te kijken.'},
+{t:'Drie per snaar',p:'De majeurladder in G, met drie noten op elke snaar: de snelweg van de hals.',w:'Bij drie noten per snaar draait de slagrichting op elke nieuwe snaar om. Dat maakt dit een plectrumoefening vermomd als toonladder.',h:'Om en om begint elke tweede snaar met een opslag. Met economy veeg je na de derde noot in dezelfde neerslag door. Probeer allebei en kies per lick.',
+e:[E('De snelweg','Op weg omhoog speel je één snaar per tel. Tik je voet op elke snaarwissel.',()=>upd(gma()),3,50,110),
+E('Zes-noten-motor','Een klein rondje over twee snaren. Beide wissels gaan buitenom.',()=>rep(gma().slice(6,12),4),3,55,120),
+E('Vegen in plaats van springen','Dezelfde ladder met economy. Twee neerslagen achter elkaar zijn één doorlopende beweging.',()=>upd(gma()),3,45,105,1)],
+m:['Speel de ladder terwijl je hardop de graden telt: 1 tot en met 7.','Begin de snelweg eens met een opslag.','Zoek alle grondtonen G binnen deze vorm.'],g:'Je kunt beide slagpatronen spelen en hoort geen hapering bij de wissels.'},
+{t:'Ladders worden zinnen',p:'Niemand wil een ladder op en neer horen. Met sequenties en tertsen maak je er zinnen van.',w:'Een sequentie herhaalt een vorm vanaf steeds een andere noot. Je oor herkent de vorm en vergeet dat het een oefening is. Je speelt hier in C.',h:'Snaarwissels vallen nu op onverwachte plekken. Vertraag juist daar, niet in de hele oefening. Isoleer de wissel, speel hem tien keer en plak hem terug.',
+e:[E('Haasje-over in drieën','1-2-3, 2-3-4, 3-4-5. Geef de eerste van elke drie een zetje.',()=>seqn(cma(),3),3,45,95),
+E('Golven van vier','1-2-3-4, 2-3-4-5. Vier zestienden per tel.',()=>seqn(cma(),4),4,40,85),
+E('Tertsensprong','Steeds een noot overslaan: 1-3, 2-4, 3-5. Dit geeft lucht aan je solo’s.',()=>{const a=cma();return a.slice(0,-2).flatMap((n,i)=>[n,a[i+2]]).concat(a.at(-2),a.at(-1))},2,60,130)],
+m:['Pas één sequentie toe op je pentatonische doos uit level 2.','Laat om de vier noten een stilte vallen. Klinkt het al als een zin?','Speel een kinderliedje uit je hoofd binnen de C-ladder.'],g:'Je kunt een sequentie starten vanaf elke noot van de ladder.'},
+{t:'De zonkant',p:'Drie modi met een grote terts: Lydisch, Ionisch en Mixolydisch, allemaal vanaf A.',w:'Er verandert telkens maar één noot. Verlaag je de #4, dan wordt Lydisch Ionisch. Verlaag je daarna de 7, dan wordt het Mixolydisch. Zo hoor je kleur in plaats van zeven losse vormen.',h:'Gebruik je aanslag als belichting. Dicht bij de hals klinkt warm, bij de brug fel. Speel de kleurnoot net iets helderder dan de rest.',
+e:[E('Lydisch zweven','A Lydisch. Luister hoe de #4 (D#) boven de grondtoon zweeft.',()=>upd(am('lyd')),3,50,110),
+E('Mixolydisch slenteren','A Mixolydisch. De b7 (G) haalt de glans eraf en geeft er zwier aan.',()=>upd(am('mix')),3,50,110),
+E('Het kantelpunt','Eén octaaf Lydisch, dan Ionisch, dan Mixolydisch. Zoek steeds de ene noot die schuift.',()=>['lyd','ion','mix'].flatMap(k=>am(k).slice(0,8)),2,60,130)],
+m:['Zet de jamband aan bij Modi en speel een minuut lang alleen 1, 3 en de kleurnoot.','Speel hetzelfde lick in Lydisch en in Mixolydisch.','Haal in de Modusproever drie op een rij.'],g:'Je hoort het verschil tussen de drie zonnige modi zonder naar de hals te kijken.'},
+{t:'De schaduwkant',p:'Vier modi met een kleine terts: Dorisch, Aeolisch, Frygisch en Locrisch.',w:'Ook hier zakt er per stap één noot: eerst de 6, dan de 2, dan de 5. Hoe meer verlaagde noten, hoe donkerder het wordt.',h:'Donkere modi houden van demping. Leg de muis van je hand licht op de snaren, vlak bij de brug. Te ver naar voren smoort de toon, te ver naar achteren dempt niets.',
+e:[E('Dorisch met een knipoog','A Dorisch. De grote 6 (F#) is het licht in de verte.',()=>upd(am('dor')),3,50,110),
+E('Frygisch vuur','A Frygisch. Geef de b2 (Bb) in elk octaaf een accent.',()=>upd(am('phr')),3,50,110),
+E('De trap naar de kelder','Dorisch, Aeolisch, Frygisch, Locrisch: elk één octaaf, steeds een tint donkerder.',()=>['dor','aeo','phr','loc'].flatMap(k=>am(k).slice(0,8)),2,60,130)],
+m:['Improviseer met maar drie noten: 1, b2 en b3.','Kies bij elke modus een filmscène en speel de soundtrack.','Speel een lick gedempt en herhaal hem open.'],g:'Je kunt op een mineurakkoord bewust kiezen tussen Dorisch en Aeolisch.'},
+{t:'Vol gas, losse hand',p:'Snelheid leer je in korte uitbarstingen: kort vol gas, dan volledig loslaten.',w:'Een beweging op topsnelheid is vaak anders dan een langzame beweging. Alleen maar rustig opbouwen is dus niet genoeg. Wissel langzaam en precies af met korte bursts.',h:'Wordt je slag groter als het sneller gaat? Ga dan terug naar het kleinste tikje dat nog klinkt. Voel je je onderarm verharden, stop dan de burst en adem uit.',
+e:[E('Vijf en landen','Vijf snelle noten en dan rust. Laat in de stilte je hand volledig zakken.',()=>rep([...run(4,[5,6,8,6,5]),R,R,R],4),4,70,150),
+E('Zes en landen','Een burst over twee snaren die landt op de zevende noot. Mik op de landing, niet op de reis.',()=>rep([N(3,5),N(3,7),N(3,9),N(4,7),N(4,8),N(4,10),N(5,7),R],4),4,60,130),
+E('Economy-sprint','Negen noten in drie vloeiende vegen, en dan landen.',()=>rep([...run(2,[5,7,9]),...run(3,[5,7,9]),...run(4,[7,8,10]),N(5,7),R,R],2),3,65,150,1)],
+m:['Doe maximaal vijf bursts en neem dan een minuut pauze.','Speel je snelste lick op half volume.','Schrijf je tempo op en probeer het morgen vijf tellen lager, maar mooier.'],g:'Je kunt een burst spelen en binnen één tel weer helemaal ontspannen.'},
+{t:'Jouw stem',p:'Alles komt samen: de hele hals, een modus naar keuze en licks die van jou worden.',w:'Leer de licks precies zoals ze er staan en verbouw ze daarna. Verander het ritme, de laatste noot of de modus. Dan zijn ze van jou.',h:'Nu mag je afwisselen: legato voor rust, om en om voor ritme, vegen voor vaart. Je plectrumhand bepaalt hoe een zin praat.',
+e:[E('Drie octaven, één greep','Eenzelfde vorm schuift diagonaal over de hals, in A mineur.',()=>upd([0,1,2].flatMap(o=>['1','2','b3','4','5','b6'].map((l,i)=>{const s=2*o+(i/3|0);return{s,f:45+12*o+semi(l)-OPEN[s],l,root:l=='1'}}))),3,50,110),
+E('Lick: Dorische draai','Een zin van vier tellen die op A landt. De F# op de B-snaar geeft de Dorische kleur.',()=>[N(5,8),N(5,5),N(4,8),N(4,7),N(4,5),N(4,7),N(4,8),N(5,5),N(4,8),N(4,7),N(4,5),N(3,7),N(3,5),N(3,7),N(2,7),R],4,45,95),
+E('Lick: Frygische deur','Klein, laag en dreigend. Speel hem eerst gedempt en dan open.',()=>[N(2,7),N(2,8),N(2,7),N(3,5),N(3,7),N(3,5),N(2,8),N(2,7),N(1,8),N(2,5),N(2,7),N(2,8),N(2,7),R,R,R],4,45,100)],
+m:['Gooi de jamdobbelstenen en neem jezelf op.','Schrijf een eigen lick van vier tellen en geef hem een naam.','Speel een solo van een minuut met maar één hoogtepunt.'],g:'Je hebt een eigen solo van een minuut opgenomen waar je om moet glimlachen.'}];
+
+/* opslag */
+let st={t:0,lv:0,ex:0,done:{},best:{},mis:{},days:{},hi:0,mode:'dor',root:9,min:20,jb:92};
+const KEY='plectrumreis';let ref=null,ready=false,wt;
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const clean=()=>{if(!L[st.lv])st.lv=0;if(!L[st.lv].e[st.ex])st.ex=0;if(!S(st.mode))st.mode='dor';if(!ROOTS[st.root])st.root=9};clean();
+const save=()=>{st.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(ref&&ready){clearTimeout(wt);wt=setTimeout(()=>ref.set(JSON.parse(JSON.stringify(st))).catch(()=>{}),900)}};
+(async()=>{try{const c=window.claude;if(!c?.use)return;const[db,u]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;ref=db.doc('data/users/'+id+'/progress');const s=await ref.get();if(s.metadata?.fromCache)return;ready=true;
+ if(s.exists){const o=JSON.parse(JSON.stringify(s.data())),b={...st.best};if((o.t||0)>st.t){Object.assign(st,o);clean()}for(const k in b)st.best[k]=Math.max(st.best[k]||0,b[k]);for(const k in o.best||{})st.best[k]=Math.max(st.best[k]||0,o.best[k]);if(!T)draw()}else if(st.t)save()}catch(e){}})();
+
+/* geluid */
+let A,out,gt,ws,cache={};
+const ac=()=>{if(!A){A=new(window.AudioContext||window.webkitAudioContext)();out=A.createDynamicsCompressor();out.connect(A.destination);gt=A.createGain();gt.gain.value=.75;ws=A.createWaveShaper();setTone(0);const lp=A.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4200;gt.connect(ws);ws.connect(lp);lp.connect(out)}A.resume?.();return A};
+const setTone=x=>{const c=new Float32Array(1025),k=x?14:1.2;for(let i=0;i<1025;i++)c[i]=Math.tanh(k*(i/512-1))*(x?.5:.85);ws.curve=c};
+const ks=m=>{if(cache[m])return cache[m];const f=440*2**((m-69)/12),sr=A.sampleRate,n=Math.floor(sr/f-.5),b=A.createBuffer(1,sr*2.2|0,sr),d=b.getChannelData(0);let p=0;
+ for(let i=0;i<n;i++){p=.45*p+.55*(Math.random()*2-1);d[i]=p}const g=f>500?.998:.9965;for(let i=n;i<d.length;i++)d[i]=g*.5*(d[i-n]+d[i-n-1>=0?i-n-1:0]);let mx=0;for(const v of d)mx=Math.max(mx,Math.abs(v));for(let i=0;i<d.length;i++)d[i]*=.8/mx;return cache[m]={b,r:f*(n+.5)/sr}};
+let last=null,live=new Set();
+const pluck=(m,t,v=.8,len=2,mono=1)=>{const{b,r}=ks(m),s=A.createBufferSource(),g=A.createGain();s.buffer=b;s.playbackRate.value=r;g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+len*.9);g.gain.linearRampToValueAtTime(0,t+len);s.connect(g);g.connect(gt);if(mono&&last){last.gain.cancelScheduledValues(t);last.gain.setTargetAtTime(0,t,.008)}if(mono)last=g;s.start(t);s.stop(t+len+.05);live.add(s);s.onended=()=>live.delete(s)};
+const blip=(t,f,v)=>{const o=A.createOscillator(),g=A.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.045);o.connect(g);g.connect(out);o.start(t);o.stop(t+.05);live.add(o);o.onended=()=>live.delete(o)};
+let nb;const noise=(t,hp,v,l)=>{if(!nb){nb=A.createBuffer(1,A.sampleRate*.3,A.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=nb;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+l);s.connect(f);f.connect(g);g.connect(out);s.start(t);s.stop(t+l)};
+const kick=t=>{const o=A.createOscillator(),g=A.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(out);o.start(t);o.stop(t+.26)};
+
+/* transport: o={fire(step,t),dur(step),end?,stop()} */
+let T=null,vq=[];
+const at=(t,f)=>vq.push([t,f]);
+const tick=()=>{while(T&&T.next<A.currentTime+.15){if(T.o.end!=null&&T.step>=T.o.end){const o=T.o;clearInterval(T.iv);T.iv=0;at(T.next,()=>{if(T&&T.o===o)stop()});T.next=1e9;return}T.o.fire(T.step,T.next);T.next+=T.o.dur(T.step);T.step++}};
+const start=(o,from=0)=>{stop();ac();T={o,step:from,next:A.currentTime+.12};T.iv=setInterval(tick,25);tick();requestAnimationFrame(vis)};
+const stop=()=>{if(!T)return;clearInterval(T.iv);const o=T.o;T=null;vq=[];for(const s of live)try{s.stop()}catch(e){}live.clear();last=null;o.stop?.()};
+const vis=()=>{if(!T)return;const n=A.currentTime-(A.outputLatency||0);while(vq.length&&vq[0][0]<=n)vq.shift()[1]();if(T)requestAnimationFrame(vis)};
+
+/* hals tekenen */
+const neck=(el,{from=0,to=12,notes=[],min=0,lab=n=>n.l||'',click})=>{const W=Math.max(el.parentElement.clientWidth-(parseFloat(getComputedStyle(el.parentElement).paddingLeft)*2||0),min,280),H=214,x0=28,q=.982,X=[x0];let sum=0;for(let f=from;f<=to;f++)sum+=q**(f-from);for(let f=from;f<=to;f++)X.push(X.at(-1)+q**(f-from)*(W-x0-5)/sum);
+ const y=s=>22+(5-s)*31,cx=f=>(X[f-from]+X[f-from+1])/2-(f?1:0),dot=(f,Y)=>`<circle cx="${cx(f)}" cy="${Y}" r="9" fill="#160905"/><circle cx="${cx(f)}" cy="${Y}" r="8" fill="url(#gP)"/>`;el.style.width=W+'px';
+ let h=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#141015"/><image href="wood.jpg" x="${x0}" y="4" width="${W-x0}" height="190" preserveAspectRatio="xMidYMid slice"/>`;
+ if(!from)h+=`<rect x="${x0}" y="4" width="${X[1]-x0}" height="190" fill="#0c0608" opacity=".62"/>`;
+ h+=`<rect x="${x0}" y="4" width="${W-x0}" height="190" fill="url(#gV)"/>`;
+ for(let f=from;f<=to;f++){if([3,5,7,9,15,17,19].includes(f))h+=dot(f,99.5);if(f==12)h+=dot(f,68)+dot(f,131);const w=f?6:10,x=X[f-from+1]-w/2;h+=`<rect x="${x+w}" y="4" width="5" height="190" opacity=".4"/><rect x="${x}" y="4" width="${w}" height="190" rx="2" fill="url(#${f?'gF':'gN'})"/><text x="${cx(f)}" y="209" fill="#efe6e2" font-size="13" font-weight="600" text-anchor="middle">${f}</text>`}
+ for(let s=0;s<6;s++){const t=[5.6,4.6,3.7,2.8,2.2,1.7][s],Y=y(s)-t/2;h+=`<rect x="${x0}" y="${Y+6}" width="${W}" height="${t}" opacity=".42"/><rect x="${x0}" y="${Y}" width="${W}" height="${t}" fill="url(#${s<3?'gW':'gS'})"/>${s<3?`<rect x="${x0}" y="${Y}" width="${W}" height="${t}" fill="url(#gC)"/>`:''}<text x="14" y="${y(s)+5}" fill="#efe6e2" font-size="14" font-weight="600" text-anchor="middle">${'EADGBe'[s]}</text>`}
+ for(const n of notes){const r=Math.min(14.5,(X[n.f-from+1]-X[n.f-from])*.44),x=cx(n.f),Y=y(n.s),t=n.l=='x'?'':lab(n),f=t.length>2?11:13;h+=`<g class="n" data-k="${n.s}-${n.f}"><circle class="g" cx="${x}" cy="${Y}" r="${r+12}" fill="url(#n4)"/><circle cx="${x+1}" cy="${Y+4}" r="${r}" opacity=".5"/><circle cx="${x}" cy="${Y}" r="${r}" fill="url(#${n.root?'n1':n.c?'n2':'n0'})"/><circle class="g" cx="${x}" cy="${Y}" r="${r+1}" fill="url(#n3)"/><text x="${x}" y="${Y+4.7}" text-anchor="middle" font-size="${f}" font-weight="800" fill="${n.c&&!n.root?'#fff':'#19141a'}">${t}</text></g>`}
+ el.innerHTML=h+'</svg>';
+ el.onclick=e=>{const b=el.getBoundingClientRect(),px=e.clientX-b.left,f=from+X.findIndex((v,i)=>px>=v&&px<X[i+1]),s=5-Math.round((e.clientY-b.top-22)/31);if(f<from||f>to||s<0||s>5)return;if(click&&click(s,f)===false)return;if(!T){ac();pluck(OPEN[s]+f,A.currentTime,.8)}};
+ const m={};el.querySelectorAll('.n').forEach(g=>m[g.dataset.k]=g);let on;return k=>{on?.classList.remove('on');on=m[k];on?.classList.add('on')}};
+
+/* reis */
+let seq=[],lit=()=>{},bpm=70,curEx;
+const key=(l=st.lv,e=st.ex)=>l+'-'+e,ex=()=>L[st.lv].e[st.ex];
+$('mapstr').innerHTML=[2,2.5,3,4.5,5.5,6.5].map(h=>`<i style="height:${h}px"></i>`).join('');
+const GL=u=>u?'M-6-6L0 7 6-6':'M-6 6V-6H6V6';
+const drawMap=()=>{$('map').innerHTML=L.map((l,i)=>`<button class="${st.done[i]?'done':''}" aria-pressed="${i==st.lv}" aria-label="Level ${i+1}: ${l.t}${st.done[i]?', afgerond':''}" data-i="${i}"><img src="pk.png" alt=""><b>${i+1}</b></button>`).join('');$('names').innerHTML=L.map(l=>`<span>${l.t}</span>`).join('')};
+$('map').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();st.lv=+b.dataset.i;st.ex=0;save();drawLevel();ac();const r=[40,47,52,56,59,64];r.forEach((m,i)=>pluck(m+st.lv,A.currentTime+.02+i*.035,.35,1.6,0));$('map').children[st.lv].focus({preventScroll:true})};
+const drawExs=()=>$('exs').innerHTML=L[st.lv].e.map((e,i)=>{const b=st.best[key(st.lv,i)]||0;return`<button data-i="${i}" aria-pressed="${i==st.ex}">${e.t}<small>${b?`Record ${b} van ${e.goal} bpm`:`Doel ${e.goal} bpm`}</small><i><b style="width:${Math.min(100,b/e.goal*100)}%"></b></i></button>`}).join('');
+$('exs').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();st.ex=+b.dataset.i;save();drawExs();loadEx()};
+const drawLevel=()=>{const l=L[st.lv];drawMap();$('lt').textContent=l.t;$('lp').textContent=l.p;$('lw').textContent=l.w;$('lh').textContent=l.h;$('lg').textContent=l.g;
+ $('mis').innerHTML=l.m.map((m,i)=>`<li><label><input type="checkbox" id="m${i}" ${st.mis[st.lv+'-'+i]?'checked':''}><span>${m}</span></label></li>`).join('');
+ $('done').textContent=st.done[st.lv]?'Afgerond, zet terug':'Dit level zit erin';$('nextl').disabled=st.lv==7;drawExs();loadEx()};
+$('mis').onchange=e=>{st.mis[st.lv+'-'+e.target.id.slice(1)]=e.target.checked;save()};
+$('done').onclick=()=>{st.done[st.lv]=!st.done[st.lv];save();drawMap();$('done').textContent=st.done[st.lv]?'Afgerond, zet terug':'Dit level zit erin';if(st.done[st.lv]&&!T){ac();[0,4,7,12].forEach((x,i)=>pluck(64+x,A.currentTime+i*.09,.5,1.5,0))}};
+$('nextl').onclick=()=>{stop();st.lv=Math.min(7,st.lv+1);st.ex=0;save();drawLevel();$('lt').scrollIntoView({block:'center'})};
+const CW=36;
+const loadEx=()=>{const e=ex();seq=strokes(pad(e.q(),e.sub),e.eco);if(curEx!=key()){bpm=Math.min(200,Math.max(e.bpm,Math.round((st.best[key()]||0)*.85)));curEx=key()}$('bpm').value=bpm;showB();$('et').textContent=e.t;$('ed').textContent=`${e.d} ${{2:'Achtsten',3:'Triolen',4:'Zestienden'}[e.sub]}, ${e.eco?'economy':'om en om'}.`;
+ const W=30+seq.length*CW+14,y=s=>58+(5-s)*17,x=i=>44+i*CW;
+ let h=`<svg width="${W}" height="164" viewBox="0 0 ${W} 164" fill="#2b1315" font-family="Figtree,sans-serif"><rect id="cur" class="cur" x="26" y="4" width="${CW}" height="156" rx="8" fill="#8fdcf2" opacity="0"/>`;
+ for(let s=0;s<6;s++)h+=`<path d="M22 ${y(s)}H${W}" stroke="#c3bcb8"/><text x="11" y="${y(s)+4}" font-size="13" text-anchor="middle">${'EADGBe'[s]}</text>`;
+ seq.forEach((n,i)=>{if(i%e.sub==0)h+=`<circle cx="${x(i)}" cy="13" r="${i%(e.sub*4)?2.5:4.5}" fill="#e4483b"/>`;if(n.r)h+=`<text x="${x(i)}" y="105" text-anchor="middle" font-size="22" fill="#8a6b5e">·</text>`;else h+=`<path d="${GL(n.u)}" transform="translate(${x(i)} 34)" fill="none" stroke="#0f5c73" stroke-width="3"/><rect x="${x(i)-10}" y="${y(n.s)-8}" width="20" height="16" rx="5" fill="#fbfaf8"/><text x="${x(i)}" y="${y(n.s)+5}" text-anchor="middle" font-size="15" font-weight="800">${n.f}</text>`});
+ $('tab').innerHTML=h+'</svg>';$('tab').scrollLeft=0;
+ const u={},pl=seq.filter(n=>!n.r);for(const n of pl)u[n.s+'-'+n.f]=n;const fs=pl.map(n=>n.f);let a=Math.max(0,Math.min(...fs)-1),b=Math.max(...fs)+1;if(b-a<7)b=a+7;lit=neck($('exneck'),{from:a,to:b,notes:Object.values(u),lab:n=>['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'][(OPEN[n.s]+n.f)%12]});showBest()};
+const showB=()=>{$('bpmv').textContent=bpm;$('log').textContent=`Strak gelukt op ${bpm} bpm`};
+const showBest=()=>{const b=st.best[key()];$('best').textContent=b?`Je record: ${b} bpm`:''};
+$('bpm').oninput=e=>{bpm=+e.target.value;showB()};
+$('log').onclick=()=>{const o=st.best[key()]||0;st.best[key()]=Math.max(o,bpm);save();drawExs();showBest();$('best').textContent=bpm>o?`Nieuw record: ${bpm} bpm!`:`Genoteerd. Je record blijft ${o} bpm.`};
+const tog=i=>{const b=$(i),v=b.getAttribute('aria-pressed')!='true';b.setAttribute('aria-pressed',v);return v},is=i=>$(i).getAttribute('aria-pressed')=='true';
+$('turn').onclick=()=>{tog('turn');hint()};$('gtr').onclick=()=>tog('gtr');$('tone').onclick=()=>{ac();setTone(tog('tone'))};
+const hint=()=>$('hint').textContent={vast:'Blijf op dit tempo tot drie rondes achter elkaar moeiteloos gaan.',trap:'Elke ronde komt er 3 bpm bij, tot je doel. Haakt je hand af? Stop en noteer het laatste tempo dat strak was.',burst:'Drie rondes op 60% van je tempo, dan één ronde vol. Houd in de snelle ronde dezelfde kleine beweging.'}[$('how').value]+(is('turn')?' Om en om: ik speel een ronde voor, daarna ben jij aan de beurt.':'');
+$('how').onchange=hint;hint();
+$('play').onclick=()=>{if(T?.name=='ex')return stop();const e=ex(),n=seq.length,how=$('how').value;let eb=bpm,mute=false,cnt=e.sub*4;$('play').textContent='Stop';
+ start({dur:()=>60/eb/e.sub,stop(){$('play').textContent='Speel mee';lit();$('cur').setAttribute('opacity',0)},
+ fire(k,t){if(k<0){eb=how=='burst'?bpm*.6:bpm;if(mod(k,e.sub)==0){blip(t,k==-cnt?1600:1100,.12);const c=(k+cnt)/e.sub+1;at(t,()=>$('play').textContent=c)}return}
+  const i=k%n,r=k/n|0;if(!i){if(how=='trap'&&r&&bpm<Math.max(e.goal,bpm))bpm=Math.min(e.goal,bpm+3);eb=how=='burst'&&r%4<3?bpm*.6:bpm;mute=is('turn')&&r%2==1;const b=bpm,mm=mute;at(t,()=>{$('bpm').value=b;showB();$('play').textContent=is('turn')?(mm?'Jij! (stop)':'Luister (stop)'):'Stop'})}
+  if(i%e.sub==0)blip(t,i%(e.sub*4)?1100:1600,.09);
+  const q=seq[i];if(!q.r&&!mute&&!is('gtr'))pluck(OPEN[q.s]+q.f,t,q.u?.66:.8);else if(q.r&&last){last.gain.setTargetAtTime(0,t+.1,.05)}
+  at(t,()=>{const c=$('cur');c.setAttribute('x',44+i*CW-CW/2);c.setAttribute('opacity',1);const tb=$('tab');tb.scrollLeft=44+i*CW-tb.clientWidth/2;if(q.r)return lit();lit(q.s+'-'+q.f);$('pd').style.display=q.u?'none':'';$('pd0').setAttribute('d',q.u?'M35 35l15 32 15-32':'M36 64V36h28v28');$('pu').style.display=q.u?'':'none';$('pickg').style.transform=`translateY(${q.u?-5:7}px)`})}},-cnt);T.name='ex'};
+
+/* modi */
+const relo=['ion','dor','phr','lyd','mix','aeo','loc'];
+$('root').innerHTML=ROOTS.map((r,i)=>`<option value="${i}">${r}</option>`).join('');
+$('other').innerHTML='<option value="">Andere ladders</option>'+Object.entries(OTH).map(([k,o])=>`<option value="${k}">${o.n}</option>`).join('');
+$('sun').innerHTML=MK.map(k=>`<button data-k="${k}" style="background:${M[k].c};color:${M[k].f}">${M[k].n}</button>`).join('');
+let mlit=()=>{},posi='all';
+const mnotes=()=>{const d=D(st.mode),k=S(st.mode).k,o=[];if(posi!='all')return ladder(st.root,d,d.length<7?2:3,+posi).map(n=>({...n,c:n.l==k}));for(let s=0;s<6;s++)for(let f=0;f<=19;f++){const l=d.find(l=>mod(st.root+semi(l),12)==(OPEN[s]+f)%12);if(l)o.push({s,f,l,root:l=='1',c:l==k})}return o};
+const drawM=()=>{const m=S(st.mode),b=M[st.mode]||M[OTH[st.mode].p],r=ROOTS[st.root],d=D(st.mode);if(posi!='all'&&+posi>=d.length)posi='all';$('mband').style.cssText=`background-color:${b.c};background-image:linear-gradient(100deg,${b.c} 38%,${b.c}70 74%,${b.c}20),url(neck.jpg);color:${b.f}`;$('mt').textContent=`${r} ${m.n}`;$('mm').textContent=m.m||'Verwant aan '+b.n;$('root').value=st.root;$('other').value=M[st.mode]?'':st.mode;
+ for(const x of $('sun').children)x.setAttribute('aria-pressed',x.dataset.k==st.mode),x.style.cssText=`background-color:${M[x.dataset.k].c};background-image:linear-gradient(#ffffff40,#0000 45%,#00000026);color:${M[x.dataset.k].f}`;
+ $('posi').innerHTML='<option value="all">Hele hals</option>'+d.map((_,i)=>`<option value="${i}">Positie ${i+1}, ${d.length<7?2:3} per snaar</option>`).join('');$('posi').value=posi;
+ const nm=l=>spell(st.root,l);mlit=neck($('mneck'),{from:0,to:19,min:860,notes:mnotes(),lab:n=>is('lab')?n.l:nm(n.l)});
+ if(posi!='all')$('hs').scrollLeft=(mnotes()[0].f-1)*42;
+ $('deg').style.gridTemplateColumns=`repeat(${d.length},minmax(0,1fr))`;$('deg').innerHTML=d.map(l=>`<div class="${l=='1'?'r':l==m.k?'c':''}">${nm(l)}<small>${l}</small></div>`).join('');
+ $('mx').textContent=(m.x||`De kleurnoot is de ${m.k} (${nm(m.k)}). Zoek hem overal op de hals en land er eens bewust op.`)+' '+(m.s||'');$('mh').textContent=(m.h||b.h);
+ const i=MK.indexOf(st.mode);$('rt').textContent=is('rel')?'Zelfde noten, ander thuis':'Zelfde thuis, andere kleur';
+ $('rx').textContent=i<0?'Kies een van de zeven modi hierboven om te horen hoe ze zich tot elkaar verhouden.':is('rel')?`Dit zijn precies de noten van ${spell2(mod(st.root-IONDEG[st.mode],12))} majeur. Alleen het thuisgevoel verschuift naar ${r}. Kies een andere modus: de stippen blijven liggen, de gele grondtonen verhuizen.`:i<6?`Eén stap donkerder is ${M[MK[i+1]].n}. Daarvoor zakt één noot: ${diff(MK[i],MK[i+1])}. Klik ernaartoe en zoek hem op de hals.`:`Donkerder wordt het niet. Terug naar Frygisch gaat met één noot omhoog: de b5 wordt 5.`;
+ $('jbpm').value=st.jb;$('jv').textContent=st.jb+' bpm'};
+const spell2=p=>ROOTS[p],diff=(a,b)=>{const x=D(a),y=D(b),i=x.findIndex((v,j)=>v!=y[j]);return`de ${x[i]} wordt ${y[i]}`};
+const setMode=k=>{const w=T?.name;if(is('rel')&&M[k]&&M[st.mode])st.root=mod(st.root-IONDEG[st.mode]+IONDEG[k],12);st.mode=k;save();if(w!='jam')stop();drawM()};
+$('sun').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.k)};$('other').onchange=e=>e.target.value?setMode(e.target.value):drawM();
+$('root').onchange=e=>{st.root=+e.target.value;save();drawM()};$('posi').onchange=e=>{posi=e.target.value;drawM()};$('lab').onclick=()=>{tog('lab');drawM()};$('rel').onclick=()=>{tog('rel');drawM()};
+$('jbpm').oninput=e=>{st.jb=+e.target.value;$('jv').textContent=st.jb+' bpm';save()};
+const octave=(k,root,d=0)=>upd(ladder(root,D(k),D(k).length<7?2:3,d).slice(0,D(k).length+1));
+const hear=(k,root,onn,onstop)=>{const q=octave(k,root),lo=33+mod(root-9,12);start({dur:()=>.27,end:q.length+3,stop:onstop,fire(i,t){if(i%8==0){pluck(lo,t,.42,2.1,0);if(!D(k).includes('b5')||k=='blu')pluck(lo+7,t,.25,2.1,0)}const n=q[i];if(n){pluck(OPEN[n.s]+n.f,t,.8);at(t,()=>onn?.(n))}}})};
+$('mplay').onclick=()=>{if(T?.name=='hear')return stop();hear(st.mode,st.root,n=>mlit(n.s+'-'+n.f),()=>{$('mplay').textContent='Hoor de ladder';mlit()});T.name='hear';$('mplay').textContent='Stop'};
+const triad=(k,root,x)=>{const m=M[k]?k:OTH[k].p,d=D(m),l=String(x),i=d.indexOf(l),t=j=>semi(d[(i+j)%7])+12*Math.floor((i+j)/7);const a=[t(0),t(2),t(4)],q=a[1]-a[0]==4?'':a[2]-a[0]==6?'°':'m';return{b:a.map(z=>z+root),n:spell(root,l)+q}};
+const jam=()=>{if(T?.name=='jam')return stop();start({dur:()=>30/st.jb,stop(){$('jam').textContent='Start jamband';$('jch').textContent=''},fire(k,t){const b=M[st.mode]||M[OTH[st.mode].p],bar=k/8|0,i=k%8,c=triad(st.mode,st.root,b.v[bar%4<2?0:1]),lo=28+mod(c.b[0]-4,12);noise(t,8000,i%2?.05:.1,.05);if(i==0||i==5)kick(t);if(i==2||i==6)noise(t,1500,.22,.13);if([0,3,5].includes(i))pluck(lo,t,.55,.5,0);if(i==0||i==3){const o=48+mod(c.b[0],12)-c.b[0];c.b.forEach((m,j)=>pluck(m+o,t+j*.014,i?.17:.24,i?.6:1.1,0))}if(i==0)at(t,()=>$('jch').textContent=c.n)}});T.name='jam';$('jam').textContent='Stop jamband'};
+$('jam').onclick=jam;
+
+/* plectrumbaan */
+const SL={d:{n:'Kantel naar de vloer',x:'Neerwaartse kanteling. De opslag ontsnapt, de neerslag duikt tussen de snaren. Wissel dus na een opslag: ideaal bij twee of vier noten per snaar.',y:p=>p*46},u:{n:'Kantel naar het plafond',x:'Opwaartse kanteling. De neerslag ontsnapt, de opslag zit vast. Wissel dus na een neerslag, zoals bij drie noten per snaar vanaf een neerslag.',y:p=>-p*46},c:{n:'Kleine boog',x:'Een gebogen baan. Je komt na beide slagen boven de snaren uit. Handig bij één noot per snaar, maar het vraagt de meeste controle.',y:p=>-p*p*58+8}};
+let sl='d',raf=0,sLast='';
+const drawSl=()=>{$('slants').innerHTML=Object.entries(SL).map(([k,s])=>`<button data-k="${k}" aria-pressed="${k==sl}">${s.n}</button>`).join('');$('stx').textContent=SL[sl].x;
+ const Y=p=>200+SL[sl].y(p),pts=Array.from({length:21},(_,i)=>{const p=i/10-1;return`${320+p*62},${Y(p)}`}).join(' ');
+ $('esc').innerHTML=`<rect width="640" height="340" fill="url(#gB)"/><image href="wood.jpg" y="258" width="640" height="82" preserveAspectRatio="xMidYMid slice"/><rect y="252" width="640" height="9" fill="url(#gN)"/><rect y="261" width="640" height="12" opacity=".35"/><path d="M0 200H640" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="3 9"/>${[70,195,320,445,570].map((x,i)=>{const r=15-i*1.8;return`<ellipse cx="${x+5}" cy="250" rx="${r*1.5}" ry="4" opacity=".4"/><circle cx="${x}" cy="200" r="${r}" fill="url(#${i<2?'gW':'gS'})" stroke="#1d1512" stroke-width="1.5"/>${i<2?`<circle cx="${x}" cy="200" r="${r*.55}" fill="url(#gS)" stroke="#3a2c1c"/>`:''}<circle cx="${x-r*.3}" cy="${200-r*.4}" r="${r*.25}" fill="#fff" opacity=".85"/><text x="${x}" y="300" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">${'ADGBe'[i]}</text>`}).join('')}<polyline points="${pts}" fill="none" stroke="#ff5a57" stroke-width="5" stroke-linecap="round"/><text x="14" y="327" fill="#fff" font-size="17" font-weight="600">← plafond</text><text x="626" y="327" text-anchor="end" fill="#fff" font-size="17" font-weight="600">vloer →</text><text id="sw" x="320" y="34" text-anchor="middle" font-size="23" font-weight="800" fill="#fff"></text><g id="sp"><image href="pk.png" x="-53" y="-122" width="106" height="127"/></g>`};
+$('slants').onclick=e=>{const b=e.target.closest('button');if(b){sl=b.dataset.k;drawSl();slan(0,1)}};
+const slan=(t,once)=>{if(!once&&view!='plectrum'){raf=0;return}const c=(performance.now()%4400)/4400,m=v=>{v=Math.min(1,Math.max(0,v));return v*v*(3-2*v)},still=matchMedia('(prefers-reduced-motion:reduce)').matches;let p=c<.5?-1+2*m(c/.25):1-2*m((c-.5)/.25);if(still)p=1;const Y=200+SL[sl].y(p),dn=c<.5||still,end=Math.abs(p)>.98;$('sp').setAttribute('transform',`translate(${320+p*62} ${Y+4}) rotate(${sl=='d'?16:sl=='u'?-16:p*9})`);$('sw').textContent=(dn?'Neerslag':'Opslag')+(end?(Y<196?': vrij, je kunt wisselen':': zit vast tussen de snaren'):'…');if(!once&&!still)raf=requestAnimationFrame(slan)};
+const drawHits=()=>{const n=+$('nps').value,d=+$('ndir').value,eco=$('ntech').value=='eco',ss=d>0?[2,3,4]:[4,3,2],q=strokes(ss.flatMap(s=>Array.from({length:n},()=>N(s,0))),eco),ty=new Set();
+ $('hits').innerHTML=q.map((x,i)=>{const p=q[i-1];let w='';if(p&&p.s!=x.s){const lo=p.s<x.s?p:x,hi=p.s<x.s?x:p,k=p.u==x.u?'vegen':!lo.u&&hi.u?'buitenom':'binnendoor';ty.add(k+(p.u?'U':'D'));w=`<span>${k}</span>`}return w+`<div aria-label="${x.u?'opslag':'neerslag'}, ${SN[x.s]}-snaar">${x.u?'V':'⊓'}<small>${SN[x.s].replace('hoge ','').replace('lage ','')}</small></div>`}).join('');
+ const a=[...ty],allU=a.every(k=>k.endsWith('U')),allD=a.every(k=>k.endsWith('D')),sw=a.some(k=>k.startsWith('v'));
+ $('hx').textContent=(sw?'Vegen betekent dat het plectrum in dezelfde richting doorvalt op de volgende snaar. Dat bespaart een beweging, maar let op dat de noten even lang blijven. ':'')+(sw?'':allU?'Je wisselt steeds na een opslag. Een kanteling naar de vloer past hier goed.':allD?'Je wisselt steeds na een neerslag. Een kanteling naar het plafond past hier goed.':'Je wisselt de ene keer na een neerslag en de andere keer na een opslag. Verander onderweg van kanteling of maak een kleine boog. Daarom voelt dit lastiger.')};
+['nps','ndir','ntech'].forEach(i=>$(i).onchange=drawHits);
+$('chk').innerHTML=[['Grip','Plectrum op de zijkant van je wijsvinger, duim erop. Knijp en laat half los: dat is je speelgrip.'],['Diepte','Speel met zo weinig punt als nog goed klinkt. Meer diepte geeft weerstand, geen volume.'],['Hoek','Draai de rand iets schuin op de snaar. Zoek de plek tussen krassen en glijden.'],['Beweging','Draai je pols alsof je een klok opwindt. Je elleboog mag mee, maar leidt niet.'],['Demping','Muis van de hand op de lage snaren, losse linkerwijsvinger op de hoge. Luister of het stil is.'],['Spanning','Adem uit, laat je schouder zakken en ontspan je kaak. Speel daarna dezelfde maat nog eens.']].map(c=>`<li><h3>${c[0]}</h3><p>${c[1]}</p></li>`).join('');
+
+/* microfoon */
+let mic=null;
+const micOn=async msg=>{try{ac();const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});const an=A.createAnalyser();an.fftSize=8192;const src=A.createMediaStreamSource(s);src.connect(an);mic={s,an,src};return true}catch(e){msg('De microfoon is hier niet beschikbaar of nog niet toegestaan. Gaf je net toestemming, klik dan nog een keer. Tikken werkt altijd.');return false}};
+const micOff=()=>{if(mic){mic.s.getTracks().forEach(t=>t.stop());mic.src.disconnect();mic=null}};
+const pitch=(b,sr)=>{const n=b.length;let e=0;for(const v of b)e+=v*v;if(Math.sqrt(e/n)<.008)return null;const lo=sr/1250|0,hi=Math.min(n/2|0,sr/75|0),c=new Float32Array(hi+1),w=n-hi;let mx=0;for(let l=lo;l<=hi;l++){let a=0,m=0;for(let i=0;i<w;i++){a+=b[i]*b[i+l];m+=b[i]*b[i]+b[i+l]*b[i+l]}c[l]=2*a/(m||1)}let i=lo;while(i<hi&&c[i]>0)i++;for(let j=i;j<=hi;j++)mx=Math.max(mx,c[j]);if(mx<.8)return null;for(let l=Math.max(i,lo+1);l<hi;l++)if(c[l]>.92*mx&&c[l]>=c[l-1]&&c[l]>=c[l+1]){const d=(c[l-1]-c[l+1])/(2*(c[l-1]-2*c[l]+c[l+1])||1);return 69+12*Math.log2(sr/(l+d)/440)}return null};
+/* aanslagdetectie op blokjes van 64 samples */
+const onsets=(b,t0,sr,z)=>{const r=[];for(let i=0;i+64<=b.length;i+=64){let e=0;for(let j=i;j<i+64;j++)e+=b[j]*b[j];e=Math.sqrt(e/64);const t=t0+i/sr;if(e>.012&&e>2.2*z.slow&&t-z.last>.09){z.last=t;z.hit={t,v:e};r.push(z.hit)}else if(z.hit&&t-z.last<.04)z.hit.v=Math.max(z.hit.v,e);z.slow+=(e-z.slow)*(e>z.slow?.12:.04)}return r};
+
+/* strak-o-meter */
+let hits=null,s0=0,sdur=0;
+const tapHit=()=>{if(hits&&!mic)hits.push({t:A.currentTime-(A.outputLatency||0)})};
+const calc=(hs,s0,dur)=>{const o=[];for(const h of hs){const k=Math.round((h.t-s0)/dur);if(k<0||k>31||o.some(x=>x.k==k))continue;o.push({k,d:(h.t-s0-k*dur)*1000,v:h.v})}if(o.length<8)return null;const s=o.map(x=>x.d).sort((a,b)=>a-b),md=s[s.length>>1];o.forEach(x=>x.d-=md);const av=(a,f)=>a.length?a.reduce((p,x)=>p+f(x),0)/a.length:0,dn=o.filter(x=>x.k%2==0),up=o.filter(x=>x.k%2);return{o,sp:av(o,x=>Math.abs(x.d)),lag:av(up,x=>x.d)-av(dn,x=>x.d),vol:o[0].v&&dn.length&&up.length?av(up,x=>x.v)/av(dn,x=>x.v):null,n:o.length}};
+const dots=o=>{const el=$('dots'),W=el.clientWidth||600,x=k=>24+k*(W-40)/31;el.setAttribute('viewBox',`0 0 ${W} 170`);el.innerHTML=`<rect y="62" width="${W}" height="36" rx="6" fill="var(--soft)"/><path d="M0 80H${W}" stroke="var(--line)" stroke-width="2"/><g font-size="13" fill="var(--mut)"><text x="4" y="14">te vroeg</text><text x="4" y="150">te laat</text></g>`+(o||[]).map(h=>`<path d="${GL(h.k%2)}" transform="translate(${x(h.k)} ${Math.min(136,Math.max(24,80+h.d*.9))}) scale(.8)" fill="none" stroke="${Math.abs(h.d)<20?'var(--blutx)':'var(--redtx)'}" stroke-width="4"/>`).join('')};
+const meter=async m=>{if(T?.name=='meter')return stop();stop();const say=x=>$('sst').textContent=x;if(m&&!await micOn(say))return;hits=[];$('sres').innerHTML='';dots();const b=+$('sb').value,q=$('sq').checked;sdur=30/b;let pt=0;const z={slow:.004,last:0};
+ start({dur:()=>sdur,end:34,stop(){const r=calc(hits,s0,sdur);hits=null;micOff();$('sgo').textContent='Start met tikken';if(!r)return say('Ik heb te weinig slagen opgevangen. Probeer het nog eens, iets steviger of met tikken.');say(`${r.n} van de 32 slagen gemeten.`);dots(r.o);
+  $('sres').innerHTML=`<div><b class="big">${Math.round(r.sp)} ms</b>gemiddelde afwijking. ${r.sp<12?'Dat is heel strak.':r.sp<25?'Goed bezig, dit klinkt al stevig.':'Zet het tempo 10 lager en richt je op de tel.'}</div><div><b class="big">${Math.abs(Math.round(r.lag))} ms</b>${Math.abs(r.lag)<8?'verschil: je neer- en opslagen liggen mooi gelijk.':r.lag>0?'komen je opslagen later. Houd je neerslag kleiner.':'komen je opslagen eerder. Geef de neerslag zijn volle tijd.'}</div>`+(r.vol?`<div><b class="big">${Math.round(r.vol*100)}%</b>is het volume van je opslag vergeleken met je neerslag. ${r.vol<.75?'Geef de opslag wat meer punt.':r.vol>1.25?'Je opslag wint. Verdiep je neerslag iets.':'Netjes in balans.'}</div>`:'')},
+ fire(k,t){if(k==0)s0=t;if(k%2==0&&(k<0||!q))blip(t,mod(k,8)?1100:1600,.12);at(t,()=>{if(k<0){if(k%2==0)say('Klaar… '+((k+8)/2+1))}else{if(k<32)say(k%2?'V  op':'⊓  neer');if(k==0)$('tapb').focus({preventScroll:true})}})}},-8);T.name='meter';$('sgo').textContent='Stop';
+ if(m){const buf=new Float32Array(8192);pt=A.currentTime;const poll=()=>{if(!mic||!hits)return;const n=A.currentTime,c=Math.min(8192,Math.round((n-pt)*A.sampleRate));if(c>=64){mic.an.getFloatTimeDomainData(buf);const lat=(A.outputLatency||0)+.02;for(const h of onsets(buf.subarray(8192-c),n-c/A.sampleRate-lat,A.sampleRate,z))hits.push(h);pt=n}setTimeout(poll,15)};poll()}};
+$('sgo').onclick=()=>meter(0);$('smic').onclick=()=>meter(1);$('sb').oninput=e=>$('sbv').textContent=e.target.value+' bpm';$('sbv').textContent='80 bpm';
+$('tapb').onpointerdown=tapHit;addEventListener('keydown',e=>{if(e.code=='Space'&&hits){e.preventDefault();if(!e.repeat)tapHit()}});addEventListener('keyup',e=>{if(e.code=='Space'&&hits)e.preventDefault()});
+
+/* notenjager */
+let g=null;const SHARP=['C','C#/Db','D','D#/Eb','E','F','F#/Gb','G','G#/Ab','A','A#/Bb','B'];
+const ask=()=>{let s,p;do{s=Math.random()*6|0;p=Math.random()*12|0}while((!+$('nlev').value&&!LS.includes(p))||(s==g.s&&p==g.p));g.s=s;g.p=p;g.w=0;$('tgt').textContent=`${SHARP[p]} op de ${SN[s]}-snaar`};
+const good=()=>{g.sc++;$('nst').textContent='Raak!';ask()};
+const hunt=async m=>{if(g)return endHunt();stop();if(m&&!await micOn(x=>$('nst').textContent=x))return;ac();g={sc:0,end:Date.now()+60000};drawN();ask();$('nst').textContent=m?'Speel één heldere noot tegelijk. Ik hoor de toonhoogte, niet de snaar. Die controleer je zelf.':'';$('ngo').textContent='Stop';
+ let ok=0,buf=new Float32Array(4096);if(m){mic.an.fftSize=4096}const G=g;const loop=()=>{if(g!==G)return;const l=Math.ceil((g.end-Date.now())/1000);$('ngo').textContent=`Stop (${Math.max(0,l)} s, ${g.sc} raak)`;if(l<=0)return endHunt();if(mic){mic.an.getFloatTimeDomainData(buf);const p=pitch(buf,A.sampleRate);if(p!=null){const n=Math.round(p),want=mod(n,12)==g.p&&n>=OPEN[g.s]&&n<=OPEN[g.s]+12;if(want&&++ok>=2){ok=0;good()}else if(!want)ok=0}}setTimeout(loop,70)};loop()};
+const endHunt=()=>{if(!g)return;const s=g.sc;g=null;micOff();const n=s>(st.hi||0);if(n){st.hi=s;save()}$('ngo').textContent='Speel met tikken';$('tgt').textContent=`${s} raak${n?', nieuw record!':''}`;$('nst').textContent=`Je record is ${st.hi||0}.`};
+const drawN=()=>neck($('nneck'),{from:0,to:12,min:600,click(s,f){if(!g||mic)return;if(s==g.s&&(OPEN[s]+f)%12==g.p){ac();pluck(OPEN[s]+f,A.currentTime);good();return false}$('nst').textContent=`Dat is ${SHARP[(OPEN[s]+f)%12]} op de ${SN[s]}-snaar. Nog een keer!`}});
+$('ngo').onclick=()=>hunt(0);$('nmic').onclick=()=>hunt(1);
+
+/* proever en dobbelstenen */
+let qz=null,str=0;
+$('qgo').onclick=()=>{if(!qz||qz.done){const a=[...MK].sort(()=>Math.random()-.5).slice(0,3).sort((x,y)=>MK.indexOf(x)-MK.indexOf(y));qz={k:rnd(a),r:rnd([4,7,9,0])};$('qch').innerHTML=a.map(k=>`<button data-k="${k}" style="background:linear-gradient(#ffffff40,#0000 45%,#00000026) ${M[k].c};color:${M[k].f};border-color:#0000">${M[k].n}</button>`).join('');$('qst').textContent=''}$('qgo').textContent='Nog eens luisteren';hear(qz.k,qz.r)};
+$('qch').onclick=e=>{const b=e.target.closest('button');if(!b||!qz||qz.done)return;const r=b.dataset.k==qz.k;qz.done=1;str=r?str+1:0;for(const x of $('qch').children)x.disabled=x.dataset.k!=qz.k;$('qst').textContent=(r?`Ja, ${M[qz.k].n}! ${str} op een rij. `:`Het was ${M[qz.k].n}. `)+`Let op de ${M[qz.k].k}: ${M[qz.k].m.toLowerCase()}.`;$('qgo').textContent='Volgende'};
+const LH=['Alleen op twee snaren','Precies vijf noten, meer niet','Elke zin eindigt op de kleurnoot','Begin nooit op de grondtoon','Eén snaar, de hele hals','Na elke zin twee tellen stilte','Vraag en antwoord: laag vraagt, hoog antwoordt'],RH=['Alleen neerslagen','Begin elke zin met een opslag','Alles gedempt, behalve de laatste noot','Van fluisterzacht naar hard in vier maten','Speel vlak bij de brug','Eén keer aanslaan per snaar, de rest legato','Tremolo op elke lange noot'];let dc;
+const roll=()=>{dc={k:rnd(MK),r:Math.random()*12|0,l:rnd(LH),h:rnd(RH)};$('dice').innerHTML=`<div>Modus<b>${ROOTS[dc.r]} ${M[dc.k].n}</b></div><div>Spelregel<b>${dc.l}</b></div><div class="h">Plectrumhand<b>${dc.h}</b></div>`};
+$('roll').onclick=()=>{roll();ac();if(!T)[0,1,2].forEach(i=>pluck(52+(Math.random()*12|0),A.currentTime+i*.08,.4,.4,0))};$('rjam').onclick=()=>{st.mode=dc.k;st.root=dc.r;save();$('rel').setAttribute('aria-pressed',false);jamNext=true;location.hash='hals'};let jamNext=false;
+
+/* vandaag */
+let plan=[],pi=0,left=0,ti=0,tEnd=0;const today=(o=0)=>{const d=new Date();d.setDate(d.getDate()-o);return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+const mkPlan=()=>{const cl=L.findIndex((_,i)=>!st.done[i]),l=cl<0?7:cl,m=MK[(new Date().getDate())%7],p=st.min,w={10:[2,3,2,2,1],20:[4,5,4,5,2],40:[7,10,8,10,5]}[p],e=L[l].e;
+ plan=[['Plectrumhand warm','Speel losjes op één snaar en luister naar gelijke slagen.','Open oefening',()=>go(0,0)],[e[0].t,`Level ${l+1}. Begin langzaam en let op elke snaarwissel.`,'Open oefening',()=>go(l,0)],[e[2].t,'Snelheid in korte rondes. Probeer de vorm Burst of Trap.','Open oefening',()=>go(l,2)],[`Modus van de dag: ${M[m].n}`,`${M[m].m}. Speel over de jamband.`,'Open modus',()=>{st.mode=m;save();location.hash='hals'}],['Vrij spel','Gooi de dobbelstenen of speel gewoon iets moois.','Gooi',()=>location.hash='spelen']].map((a,i)=>({t:a[0],d:a[1],b:a[2],f:a[3],m:w[i]}))};
+const go=(l,e)=>{stop();st.lv=l;st.ex=e;save();location.hash='reis';setTimeout(()=>document.querySelector('.amp').scrollIntoView({block:'start'}),60)};
+const drawP=()=>{$('mins').innerHTML=[10,20,40].map(m=>`<button data-m="${m}" aria-pressed="${m==st.min}">${m} minuten</button>`).join('');$('plan').innerHTML=plan.map((p,i)=>`<li class="${i==pi?'now':''}"><b>${p.m} min</b><div><strong>${p.t}</strong><p>${p.d}</p></div><button data-i="${i}">${p.b}</button></li>`).join('');clk();
+ $('wk').innerHTML=[6,5,4,3,2,1,0].map(o=>{const d=new Date();d.setDate(d.getDate()-o);const v=st.days[today(o)];return`<span class="${v?'y':''}"><i>${v||''}</i>${['zo','ma','di','wo','do','vr','za'][d.getDay()]}</span>`}).join('')};
+const clk=()=>{if(ti)left=Math.max(0,Math.ceil((tEnd-Date.now())/1000));$('clock').textContent=pi>4?'Klaar!':(left/60|0)+':'+String(left%60).padStart(2,'0');$('cnow').textContent=pi>4?'Mooi gespeeld. Tot morgen!':'Nu: '+plan[pi].t;$('tgo').textContent=ti?'Pauze':pi>4?'Opnieuw':'Start timer'};
+const reset=()=>{clearInterval(ti);ti=0;mkPlan();pi=0;left=plan[0].m*60;drawP()};
+const adv=c=>{if(pi>4)return;if(c){st.days[today()]=(st.days[today()]||0)+plan[pi].m;save();ac();[0,5,9].forEach((x,i)=>pluck(69+x,A.currentTime+i*.12,.5,1.2,0))}pi++;if(pi>4){clearInterval(ti);ti=0}else{left=plan[pi].m*60;tEnd=Date.now()+left*1000}drawP()};
+$('mins').onclick=e=>{const b=e.target.closest('button');if(b){st.min=+b.dataset.m;save();reset()}};
+$('plan').onclick=e=>{const b=e.target.closest('button');if(b)plan[b.dataset.i].f()};
+$('tgo').onclick=()=>{ac();if(pi>4)return reset();if(ti){clk();clearInterval(ti);ti=0}else{tEnd=Date.now()+left*1000;ti=setInterval(()=>{clk();if(!left)adv(1)},300)}clk()};$('tnext').onclick=()=>adv(0);
+
+/* schermen */
+let view='';const V=['reis','vandaag','hals','plectrum','spelen'];
+const draw=()=>{if(view=='reis')drawLevel();if(view=='hals')drawM();if(view=='vandaag'){if(!ti&&pi==0)reset();else drawP()}if(view=='plectrum'){drawSl();drawHits();dots();cancelAnimationFrame(raf);slan()}if(view=='spelen')drawN()};
+const show=()=>{const h=location.hash.slice(1),v=V.includes(h)?h:'reis';if(v!=view){stop();if(g)endHunt();view=v;V.forEach(x=>$('v-'+x).hidden=x!=v);for(const a of $('nav').children)a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');draw();scrollTo(0,0)}if(jamNext){jamNext=false;drawM();jam()}};
+roll();show();addEventListener('hashchange',show);
+let rw=innerWidth,rt;addEventListener('resize',()=>{if(innerWidth==rw)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{if(!T)draw()},150)});
+}
+</script></body></html>

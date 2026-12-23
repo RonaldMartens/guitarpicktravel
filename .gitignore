@@ -1,0 +1,4 @@
+*.raw
+*.a
+tools/render
+.DS_Store
