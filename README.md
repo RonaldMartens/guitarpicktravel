@@ -25,10 +25,19 @@ Then go to <http://localhost:8000>. The microphone features need `localhost` or 
 
 ## Good to know
 
-- All sound is synthesised live with the Web Audio API: a plucked-string model runs through amp, cabinet and room simulations. There are four guitar tones (clean, crunch, lead and acoustic) and a jam band with bass, drums and rhythm guitar.
+- Guitar, bass and drums are real recordings, played through amp, cabinet and room simulations built with the Web Audio API. There are four guitar tones: clean, crunch, lead and acoustic.
 - Outside claude.ai, progress is stored in the browser's local storage, so it stays on one device.
 - Fonts load from Google Fonts. Without a connection the page uses system fonts.
 
 ## Images
 
 The guitar images come from a small path tracer in `tools/render.c`. Run `tools/render.sh` to render them again. `metal.jpg`, the brushed metal of the tuner, is a generated noise texture.
+
+## Sound credits
+
+The files in `sound/` are edited from these free CC0 sample libraries:
+
+- Electric guitar: [Emilyguitar](https://github.com/sfzinstruments/karoryfer.emilyguitar) by Karoryfer Samples
+- Acoustic guitar: [Shinyguitar](https://github.com/sfzinstruments/karoryfer.shinyguitar) by Karoryfer Samples
+- Bass: [Growlybass](https://github.com/sfzinstruments/karoryfer.growlybass) by Karoryfer Samples
+- Drums: [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums)
